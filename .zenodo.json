@@ -1,0 +1,34 @@
+{
+  "title": "min-modulus-lean-certs: Machine-Checked Lean 4 Reduction, Unconditional Resolution (n <= 6), Exhaustive Certification (n <= 8), and Barriers for Fonollosa's Conjecture 1",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "Standalone Lean 4 (v4.33.1, Mathlib) formalization (8,830 lines, 15 audited theorems, zero sorry, zero native_decide, standard axioms [propext, Classical.choice, Quot.sound] only), clean-room C++17 exhaustive cyclic verifier, zero-dependency Python auditor, and companion manuscript for Fonollosa's Unique Multiset-Sum Minimum-Modulus Conjecture (arXiv:2607.08366, Conjecture 1). Machine-checks Conjecture 1 unconditionally for all n <= 6, proves |K_{n-1}| >= |S_{n-2}| for all n >= 3 via self-contained Sidon-Vosper, proves N >= 2^{n-1} + 2n - 2 for all n >= 4 (doubling-injective), reduces the entire open conjecture to middle layers (n >= 7, 4 <= j <= n-2, N <= 2^n - 1), verifies n in {7, 8} across all 192 cyclic moduli (20 + 36 = 56 terminal sets, N_min(7)=124, N_min(8)=248) paired with Lean's min_modulus_le_8_of_j4, certifies the tight extremizers Z_14, Z_62, Z_254, and analyzes four structural barriers. Multi-licensed: code and Lean proofs under MIT (LICENSE), manuscript and data under CC-BY-4.0 (LICENSE-DATA), and adapted FormalConjectures definitions in lean/MinModulusCerts/Defs.lean under Apache-2.0 (LICENSE-APACHE-2.0 and NOTICE). Repository: https://github.com/hamiltoneyeinc/min-modulus-lean-certs",
+  "creators": [
+    {
+      "name": "Hamilton, Christopher",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "additive combinatorics",
+    "unique multiset sums",
+    "Sidon sets",
+    "FormalConjectures"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/hamiltoneyeinc/min-modulus-lean-certs/tree/v1.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2607.08366",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+NOTICE — Third-Party Attribution
+
+1. Google DeepMind Formal Conjectures (Apache License 2.0)
+   File: lean/MinModulusCerts/Defs.lean
+   The definitions `IsValidMod`, `minModulus`, `not_isValidMod_iff`, `minModulus_pos`,
+   `minModulus_lt_two_pow`, `one_sum_eq`, and `isValidMod_of_subsingleton` in namespace
+   `Arxiv.«2607.08366»` are adapted verbatim from:
+     https://github.com/google-deepmind/formal-conjectures
+     (FormalConjectures/Arxiv/2607.08366/MinModulus.lean)
+   Copyright 2026 The Formal Conjectures Authors.
+   Licensed under the Apache License, Version 2.0 (full license text bundled in
+   LICENSE-APACHE-2.0 at the root of this repository):
+     https://www.apache.org/licenses/LICENSE-2.0
+
+2. Original Problem Reference
+   José A. R. Fonollosa, "Minimum modulus for the unique multiset-sum problem",
+   arXiv:2607.08366 (2026), and https://github.com/jarfo/min-modulus.
+
+3. Mathlib4 (Apache License 2.0)
+   The Lean 4 formalization imports Mathlib4 (v4.33.1), copyright The mathlib Community,
+   licensed under the Apache License, Version 2.0.

@@ -1,0 +1,248 @@
+n=7 N=64 prefixes= 6 100 1550 6110 20 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=65 prefixes= 3 65 1304 5579 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=66 prefixes= 7 114 1720 7464 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=67 prefixes= 1 59 1410 6612 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=68 prefixes= 5 102 1802 8490 54 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=69 prefixes= 3 79 1582 8274 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=70 prefixes= 7 112 1912 9714 34 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=71 prefixes= 1 63 1630 9156 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=72 prefixes= 11 148 2200 11980 402 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=73 prefixes= 1 65 1746 10646 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=74 prefixes= 3 98 2180 12830 136 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=75 prefixes= 5 97 1958 12845 10 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=76 prefixes= 5 116 2386 15068 526 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=77 prefixes= 3 77 1990 14115 52 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=78 prefixes= 7 138 2628 17398 676 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=79 prefixes= 1 71 2118 16083 60 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=80 prefixes= 9 146 2734 19444 1144 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=81 prefixes= 4 99 2372 18898 176 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=82 prefixes= 3 110 2808 21329 810 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=83 prefixes= 1 75 2386 20595 210 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=84 prefixes= 11 185 3332 25558 3112 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=85 prefixes= 3 89 2536 23205 354 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=86 prefixes= 3 116 3152 26793 1892 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=87 prefixes= 3 103 2818 26631 1056 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=88 prefixes= 7 148 3434 30474 3388 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=89 prefixes= 1 81 2818 28853 720 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=90 prefixes= 11 191 3841 34592 5714 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=91 prefixes= 3 93 2970 32044 1234 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=92 prefixes= 5 144 3806 37371 6122 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=93 prefixes= 3 111 3310 36281 2968 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=94 prefixes= 3 128 3900 40449 6592 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=95 prefixes= 3 101 3308 39168 2896 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=96 prefixes= 11 206 4484 46277 13946 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=97 prefixes= 1 89 3450 42981 3390 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=98 prefixes= 5 146 4310 48816 11136 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=99 prefixes= 5 129 3848 48075 6730 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=100 prefixes= 8 180 4680 54371 16984 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=101 prefixes= 1 93 3790 51525 6720 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=102 prefixes= 7 186 5044 59525 23596 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=103 prefixes= 1 95 3966 56195 9030 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=104 prefixes= 7 178 5110 64385 25288 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=105 prefixes= 7 159 4504 62293 17876 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=106 prefixes= 3 146 5172 68833 27718 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=107 prefixes= 1 99 4330 66371 15270 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=108 prefixes= 11 232 5930 77112 46264 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=109 prefixes= 1 101 4518 71893 19710 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=110 prefixes= 7 184 5716 80945 42362 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=111 prefixes= 3 135 5026 78869 32974 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=112 prefixes= 9 208 6098 88406 56080 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=113 prefixes= 1 105 4906 83845 31410 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=114 prefixes= 7 210 6552 95611 74072 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=115 prefixes= 3 125 5164 90408 41692 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=116 prefixes= 5 186 6566 102335 77866 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=117 prefixes= 5 155 5684 98424 59956 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=118 prefixes= 3 164 6624 108469 85856 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=119 prefixes= 3 125 5530 104170 59944 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=120 prefixes= 15 321 8092 122052 132584 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=121 prefixes= 2 119 5730 111622 69530 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=122 prefixes= 3 170 7148 124513 119502 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=123 prefixes= 3 151 6370 120837 103800 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+VALID n=7 N=124 A= 0 1 3 7 15 31 63
+VALID n=7 N=124 A= 0 1 5 21 83 85 93
+VALID n=7 N=124 A= 0 1 9 71 73 89 93
+VALID n=7 N=124 A= 0 1 17 25 29 91 93
+VALID n=7 N=124 A= 0 1 32 34 96 100 108
+VALID n=7 N=124 A= 0 1 32 36 52 54 116
+VALID n=7 N=124 A= 0 1 32 40 42 104 120
+VALID n=7 N=124 A= 0 1 32 48 56 60 62
+VALID n=7 N=124 A= 0 1 62 94 110 118 122
+VALID n=7 N=124 A= 0 1 63 65 69 77 93
+n=7 N=124 prefixes= 5 200 7654 134679 147208 10 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=7 N=125 prefixes= 3 137 6246 127684 107068 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+VALID n=7 N=126 A= 0 1 3 7 15 31 63
+VALID n=7 N=126 A= 0 1 33 49 57 61 63
+VALID n=7 N=126 A= 0 1 64 66 70 78 94
+VALID n=7 N=126 A= 0 1 64 96 112 120 124
+n=7 N=126 prefixes= 11 270 8428 145437 190190 4 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+VALID n=7 N=127 A= 0 1 3 7 15 31 63
+VALID n=7 N=127 A= 0 1 5 21 85 87 95
+VALID n=7 N=127 A= 0 1 9 73 77 109 111
+VALID n=7 N=127 A= 0 1 17 19 51 55 119
+VALID n=7 N=127 A= 0 1 33 41 43 107 123
+VALID n=7 N=127 A= 0 1 65 97 113 121 125
+n=7 N=127 prefixes= 1 119 6390 136051 121860 6 layer_cases=6 min_gap=0 layer_failures=0 minimum_failures=0
+n=8 N=128 prefixes= 7 223 8109 149483 191193 12 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=129 prefixes= 3 158 6993 142763 160433 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=130 prefixes= 7 219 8229 157679 212800 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=131 prefixes= 1 122 6737 150300 159952 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=132 prefixes= 11 297 9448 172405 282110 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=133 prefixes= 3 140 6995 159762 187807 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=134 prefixes= 3 187 8671 177878 274043 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=135 prefixes= 7 202 7887 171681 255805 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=136 prefixes= 7 237 9309 190845 329359 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=137 prefixes= 1 128 7451 179903 251178 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=138 prefixes= 7 257 9993 203000 399872 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=139 prefixes= 1 130 7697 190576 289457 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=140 prefixes= 11 294 10231 214864 427350 22 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=141 prefixes= 3 174 8565 203753 374393 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=142 prefixes= 3 199 9887 224178 456769 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=143 prefixes= 3 148 8201 213210 376174 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=144 prefixes= 14 343 11432 242527 589553 48 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=145 prefixes= 3 160 8601 225288 440540 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=146 prefixes= 3 205 10525 250112 577767 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=147 prefixes= 5 200 9457 239919 544992 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=148 prefixes= 5 241 11231 266213 668306 54 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=149 prefixes= 1 140 8987 250341 552064 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=150 prefixes= 11 332 12534 285097 808421 30 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=151 prefixes= 1 142 9257 263630 621339 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=152 prefixes= 7 267 11981 295491 836600 204 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=153 prefixes= 5 206 10315 280459 765968 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=154 prefixes= 7 255 11955 308079 896143 126 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=155 prefixes= 3 172 9987 291795 794953 22 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=156 prefixes= 11 353 13808 331865 1105568 474 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=157 prefixes= 1 148 10091 306313 872173 42 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=158 prefixes= 3 223 12559 339914 1102204 220 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=159 prefixes= 3 198 11223 324818 1054740 24 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=160 prefixes= 11 329 13691 360234 1269627 946 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=161 prefixes= 3 172 10727 337184 1080120 40 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=162 prefixes= 9 321 14364 378996 1441972 436 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=163 prefixes= 1 154 10961 353388 1194720 42 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=164 prefixes= 5 269 14139 395137 1512616 872 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=165 prefixes= 7 254 12475 374396 1434319 0 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=166 prefixes= 3 235 14015 410502 1621109 622 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=167 prefixes= 1 158 11561 387318 1456768 42 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=168 prefixes= 15 440 16801 443560 1954551 5112 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=169 prefixes= 2 168 11867 405083 1602649 84 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=170 prefixes= 7 291 15081 449793 1966138 1074 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=171 prefixes= 5 232 13225 428208 1880176 72 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=172 prefixes= 5 283 15719 473061 2168924 3336 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=173 prefixes= 1 164 12491 442193 1930115 126 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=174 prefixes= 7 329 16863 497040 2453933 3806 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=175 prefixes= 5 218 13151 461814 2136717 290 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=176 prefixes= 9 331 16657 516045 2575423 6078 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=177 prefixes= 3 222 14241 486799 2447851 392 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=178 prefixes= 3 253 16349 533904 2735918 2898 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=179 prefixes= 1 170 13457 502036 2514870 252 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=180 prefixes= 17 512 20216 579319 3239436 16574 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=181 prefixes= 1 172 13787 523125 2737151 504 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=182 prefixes= 7 303 17317 580201 3215501 6000 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=183 prefixes= 3 230 15327 550926 3138391 818 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=184 prefixes= 7 327 18345 608851 3557645 15382 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=185 prefixes= 3 208 14769 567346 3257788 898 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=186 prefixes= 7 353 19553 637432 3948436 14670 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=187 prefixes= 3 196 14813 589958 3493404 1124 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=188 prefixes= 5 311 19131 658693 4133626 20542 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=189 prefixes= 7 282 16623 620892 3974295 1794 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=190 prefixes= 7 327 19287 680855 4411922 15096 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=191 prefixes= 1 182 15497 637490 4084014 2016 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=192 prefixes= 13 453 21832 721755 5007062 51792 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=193 prefixes= 1 184 15851 662203 4405932 2100 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=194 prefixes= 3 277 19741 734168 5059864 19118 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=195 prefixes= 7 302 18057 696441 4992956 3996 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=196 prefixes= 8 361 21119 767630 5528442 46560 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=197 prefixes= 1 188 16571 713533 5107245 3696 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=198 prefixes= 11 425 22721 805246 6077665 42442 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=199 prefixes= 1 190 16937 740166 5488458 4788 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=200 prefixes= 11 415 22495 827634 6401765 73762 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=201 prefixes= 3 254 18825 776843 6136239 7428 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=202 prefixes= 3 289 21557 850908 6683553 46386 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=203 prefixes= 3 220 17825 795395 6315791 8660 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=204 prefixes= 11 465 25048 902793 7534605 136280 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=205 prefixes= 3 232 18477 824456 6812455 11164 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=206 prefixes= 3 295 22495 913682 7632613 68154 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=207 prefixes= 5 284 20137 864594 7511465 15234 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=208 prefixes= 9 393 24045 953323 8275184 135438 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=209 prefixes= 3 220 18851 883355 7727758 13924 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=210 prefixes= 15 555 27960 1026492 9210620 165674 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=211 prefixes= 1 202 19217 914020 8254088 18396 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=212 prefixes= 5 353 24879 1020361 9383749 178196 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=213 prefixes= 3 270 21357 957641 9112677 32612 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=214 prefixes= 3 307 24431 1048398 9839825 137656 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=215 prefixes= 3 244 20487 978081 9439149 32376 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=216 prefixes= 15 535 28402 1108353 10960205 364910 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=217 prefixes= 3 236 20591 1010332 9982299 37824 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=218 prefixes= 3 313 25429 1120484 11112906 192946 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=219 prefixes= 3 278 22683 1057768 10962565 58274 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=220 prefixes= 11 463 27803 1168008 12023442 334460 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=221 prefixes= 3 232 21239 1078207 11281846 55902 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=222 prefixes= 7 425 28823 1213898 12891537 376636 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=223 prefixes= 1 214 21641 1113218 11977545 64218 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=224 prefixes= 11 455 28481 1243952 13440865 473020 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=225 prefixes= 8 360 24689 1166142 13144882 127708 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=226 prefixes= 3 325 27485 1274472 14036281 363044 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=227 prefixes= 1 218 22481 1185548 13466225 95004 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=228 prefixes= 11 521 31928 1346787 15468196 787050 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=229 prefixes= 1 220 22907 1222861 14261473 114618 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=230 prefixes= 7 399 29259 1358191 15793651 526028 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=231 prefixes= 7 350 25791 1278913 15513241 181488 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=232 prefixes= 7 417 30441 1409117 16812103 784150 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=233 prefixes= 1 224 23771 1299823 15958810 165648 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=234 prefixes= 11 503 32671 1468574 17996900 892888 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=235 prefixes= 3 268 24819 1340451 16950699 216924 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=236 prefixes= 5 395 31383 1495953 18705378 979640 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=237 prefixes= 3 302 26901 1399749 18267812 315058 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=238 prefixes= 7 399 31041 1531435 19488818 904276 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=239 prefixes= 1 230 25097 1421226 18788291 275478 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=240 prefixes= 19 719 38308 1643857 21533199 1777312 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=241 prefixes= 1 232 25547 1463315 19811213 327852 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=242 prefixes= 5 373 31899 1623770 21620426 1098818 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=243 prefixes= 5 336 28511 1529074 21381344 534004 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=244 prefixes= 5 409 33719 1682521 23017464 1616736 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=245 prefixes= 5 312 27403 1551205 22085594 502944 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=246 prefixes= 7 473 36003 1747738 24496305 1908402 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=247 prefixes= 3 260 26945 1594574 23133360 540726 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+VALID n=8 N=248 A= 0 1 3 7 15 31 63 127
+VALID n=8 N=248 A= 0 1 5 21 83 85 93 125
+VALID n=8 N=248 A= 0 1 9 71 73 89 213 217
+VALID n=8 N=248 A= 0 1 17 25 149 153 215 217
+VALID n=8 N=248 A= 0 1 32 34 96 100 224 232
+VALID n=8 N=248 A= 0 1 32 36 160 176 178 240
+VALID n=8 N=248 A= 0 1 32 40 42 104 120 124
+VALID n=8 N=248 A= 0 1 32 48 56 60 184 186
+VALID n=8 N=248 A= 0 1 63 65 189 193 201 217
+VALID n=8 N=248 A= 0 1 122 186 218 234 242 246
+VALID n=8 N=248 A= 0 1 124 156 164 166 228 244
+VALID n=8 N=248 A= 0 1 125 129 145 207 209 217
+n=8 N=248 prefixes= 7 447 35153 1782603 25452803 2091016 12 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=249 prefixes= 3 318 29913 1664643 24884135 809474 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=250 prefixes= 7 433 34971 1822127 26555519 1996234 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=251 prefixes= 1 242 27857 1686280 25577769 722274 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+VALID n=8 N=252 A= 0 1 3 7 15 31 63 127
+VALID n=8 N=252 A= 0 1 33 49 57 61 187 189
+VALID n=8 N=252 A= 0 1 64 66 192 196 204 220
+VALID n=8 N=252 A= 0 1 64 96 112 120 124 126
+VALID n=8 N=252 A= 0 1 126 190 222 238 246 250
+VALID n=8 N=252 A= 0 1 127 129 133 141 157 189
+n=8 N=252 prefixes= 17 696 41196 1935522 28766192 3355868 6 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+n=8 N=253 prefixes= 3 268 28391 1733457 26868459 797590 0 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+VALID n=8 N=254 A= 0 1 3 7 15 31 63 127
+VALID n=8 N=254 A= 0 1 5 21 85 87 95 127
+VALID n=8 N=254 A= 0 1 9 73 77 109 111 127
+VALID n=8 N=254 A= 0 1 17 19 51 55 119 127
+VALID n=8 N=254 A= 0 1 33 41 43 107 123 127
+VALID n=8 N=254 A= 0 1 64 96 112 120 124 126
+VALID n=8 N=254 A= 0 1 65 97 113 121 125 127
+VALID n=8 N=254 A= 0 1 128 130 134 142 158 190
+VALID n=8 N=254 A= 0 1 128 132 148 212 214 222
+VALID n=8 N=254 A= 0 1 128 136 200 204 236 238
+VALID n=8 N=254 A= 0 1 128 144 146 178 182 246
+VALID n=8 N=254 A= 0 1 128 160 168 170 234 250
+VALID n=8 N=254 A= 0 1 128 192 224 240 248 252
+VALID n=8 N=254 A= 0 1 129 131 135 143 159 191
+n=8 N=254 prefixes= 3 367 35311 1924058 29125177 2416108 14 layer_cases=0 min_gap=-1 layer_failures=0 minimum_failures=0
+VALID n=8 N=255 A= 0 1 3 7 15 31 63 127
+VALID n=8 N=255 A= 0 1 9 73 75 91 219 223
+VALID n=8 N=255 A= 0 1 33 37 165 181 183 247
+VALID n=8 N=255 A= 0 1 129 193 225 241 249 253
+n=8 N=255 prefixes= 7 398 32341 1811215 28910295 1345398 4 layer_cases=4 min_gap=0 layer_failures=0 minimum_failures=0

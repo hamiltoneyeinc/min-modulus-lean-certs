@@ -1,0 +1,11 @@
+name = "min_modulus_lean_certs"
+version = "1.0.0"
+defaultTargets = ["MinModulusCerts"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "MinModulusCerts"

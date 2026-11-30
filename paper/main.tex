@@ -1,0 +1,527 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\emergencystretch=2em
+\renewcommand{\texttt}[1]{{\ttfamily\hyphenchar\font=`\-\relax #1}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Machine-Checked Reduction, Unconditional Resolution (n <= 6), Exhaustive Certification (n <= 8), and Structural Barriers for Fonollosa's Unique Multiset-Sum Conjecture},
+  pdfauthor={Christopher Hamilton}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Zmod}[1]{\Z/#1\Z}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\minmod}{\mathrm{minModulus}}
+\newcommand{\IsValid}{\mathrm{IsValidMod}}
+
+\title{Machine-Checked Reduction, Unconditional Resolution ($n \le 6$),\\
+Exhaustive Certification ($n \le 8$), and Structural Barriers for\\
+Fonollosa's Unique Multiset-Sum Conjecture}
+
+\author{Christopher Hamilton\\
+\small Independent Researcher\\
+\small \texttt{christopherhamiltonresearch@gmail.com}}
+
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fonollosa's unique multiset-sum minimum-modulus conjecture (\texttt{arXiv:2607.08366}, Conjecture~1; formalized in Google DeepMind's \texttt{FormalConjectures} benchmark as \texttt{Arxiv.\guillemotleft 2607.08366\guillemotright.min\_modulus}) asserts that if an $n$-element subset $A \subset \Zmod{N}$ ($n \ge 2$) has the property that $A$ itself is the unique $n$-element multiset drawn from $A$ whose sum modulo $N$ equals $\sum_{a \in A} a$, then $N \ge 2^n - 2^{\lfloor \log_2 n \rfloor}$. The conjecture for general $n \ge 9$ remains open.
+
+We establish four families of rigorously separated results, backed by an 8,830-line standalone Lean~4 (\texttt{v4.33.1}, Mathlib) proof package with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only:
+\begin{enumerate}
+  \item \textbf{Unconditional Lean~4 kernel theorems:} We resolve Conjecture~1 unconditionally for all $n \le 6$ (\texttt{min\_modulus\_uncond\_le\_6}) without finite enumeration at $n = 6$; prove top-layer multiset-sum growth $|K_{n-1}| \ge |S_{n-2}|$ for all $n \ge 3$ (\texttt{mlg\_last}) via a self-contained elementary Sidon--Vosper argument; and prove the unconditional doubling-injective lower bound $N \ge 2^{n-1} + 2n - 2$ for all $n \ge 4$ (\texttt{lower\_bound\_two\_pow\_add\_linear}, sharp at $n=4$).
+  \item \textbf{Complete machine-checked reduction:} We reduce 100\% of Conjecture~1 unconditionally to the middle-layer inequality $|K_j| \ge |S_{j-1}|$ on small moduli $N \le 2^n - 1$ for $n \ge 7$ and $4 \le j \le n-2$ (\texttt{root\_of\_MLG\_small\_middle}), sharpen the odd and balanced-even cases to lower-half layers $4 \le j \le \lceil n/2 \rceil$ (\texttt{odd\_of\_MLG\_half\_small}, \texttt{bal\_no\_anti\_of\_MLG\_half\_small}), and reduce all $n \le 8$ to the single layer $j = 4$ (\texttt{min\_modulus\_le\_8\_of\_j4}).
+  \item \textbf{Exhaustive cyclic certification for $n \in \{7, 8\}$ and affine rigidity:} Combining \texttt{min\_modulus\_le\_8\_of\_j4} with a clean-room C++17 exhaustive search over all 192 cyclic moduli ($n=7, 64 \le N \le 127$; $n=8, 128 \le N \le 255$) and an independent Python DP verifier confirms $N_{\min}(7) = 124$, $N_{\min}(8) = 248$, zero violations of \texttt{MLG\_j4\_le\_8}, and affine uniqueness of the binary orbit $\Bin$ at $N \in \{127, 255\}$.
+  \item \textbf{Tight non-Sidon-$2A$ extremizers and four structural barriers:} We exhibit the even-modulus extremizers $Z_{14}, Z_{62}, Z_{254}$ (machine-checked in Lean at $Z_{14}, Z_{62}$, verified at $Z_{254}$), which achieve $|K_j| = |S_{j-1}|$ at every layer while $2A$ is neither a translate of $A$ nor Sidon. We also prove an exact complement-defect identity, a $j = n - 2$ small-complement theorem, and analyze four structural barriers covering group-free/Harper isoperimetry, pure apolarity with Cayley--Bacharach over $\mathbb{C}$, degree-$4$ monomial counting, and Cohn--Elkies relation-lattice bounds.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+In modular algorithms for permanents and fast subset convolution via number-theoretic transforms, one seeks a small modulus $N$ and a set of $n$ distinct residues $A \subset \Zmod{N}$ such that the multiset-sum equation
+\begin{equation}
+  \label{eq:valid}
+  \sum_{a \in A} m(a) = n, \qquad \sum_{a \in A} m(a)\,a \equiv \sum_{a \in A} a \pmod{N}, \qquad m : A \to \Z_{\ge 0}
+\end{equation}
+admits only the trivial all-ones solution $m(a) = 1$ for every $a \in A$. Fonollosa~\cite{fonollosa2026minmodulus} formalized this \emph{unique multiset-sum minimum-modulus problem}, denoted $N_{\min}(n)$ the smallest positive integer $N$ admitting such a valid $n$-set $A \subset \Zmod{N}$, and established the upper bound
+\begin{equation}
+  \label{eq:upper}
+  N_{\min}(n) \le \minmod(n) := 2^n - 2^{\lfloor \log_2 n \rfloor} \qquad (n \ge 2)
+\end{equation}
+by an explicit recursive construction (Fonollosa, Theorem~A). Conjecture~1 of~\cite{fonollosa2026minmodulus} asserts that equality holds for every $n \ge 2$:
+\begin{equation}
+  \label{eq:conj}
+  N_{\min}(n) = 2^n - 2^{\lfloor \log_2 n \rfloor}.
+\end{equation}
+The conjecture was incorporated verbatim into Google DeepMind's \texttt{FormalConjectures} benchmark~\cite{firsching2026formalconjectures} as \texttt{Arxiv.\guillemotleft 2607.08366\guillemotright.min\_modulus}.
+
+Notice immediately why~\eqref{eq:conj} sits at a delicate intersection of additive combinatorics and cyclic group structure. In the elementary abelian $2$-group $G = (\Zmod{2})^{n-1}$, the standard basis augmented by $0$, namely $A = \{0, e_1, \dots, e_{n-1}\}$, satisfies the exact group analogue of~\eqref{eq:valid}: any $n$-multiset with sum $e_1 + \dots + e_{n-1}$ must take every $e_i$ with odd multiplicity ($\ge 1$), leaving room for at most one additional element, which must be $0$. Yet $|G| = 2^{n-1}$, roughly half of~\eqref{eq:conj}. Consequently, \emph{no purely group-agnostic bound}---including raw subset-sum distinctness, ordinary Sidon counting, or Kneser's theorem alone---can surpass $2^{n-1}$. Any proof approaching $2^n - 2^{\lfloor \log_2 n \rfloor}$ must exploit the small $2$-torsion of $\Zmod{N}$, specifically injectivity of the doubling map $x \mapsto 2x$ on $A$ together with parity descent when $N$ is even.
+
+\subsection{Scope, Honesty Boundary, and Summary of Results}
+
+Conjecture~\eqref{eq:conj} for general $n \ge 9$ remains \textbf{open}. To ensure complete clarity for referees and formalization engineers, Table~\ref{tab:tiers} separates every contribution in this paper by exact verification tier.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{3.9cm}p{4.3cm}p{3.1cm}p{4.5cm}@{}}
+\toprule
+Result & Mathematical Scope & Verification Tier & Primary Artifact \\
+\midrule
+Unconditional Conjecture~1 ($n \le 6$) & $\forall\, 2 \le n \le 6$, $0 < N < \minmod(n)$ & Lean~4 kernel proof (no enum.\ at $n=6$) & \texttt{min\_modulus\_uncond\_le\_6} \\
+Top-layer growth ($j = n-1$) & $\forall\, n \ge 3$, doubling-inj.\ valid $A \ni 0$: $|K_{n-1}| \ge |S_{n-2}|$ & Lean~4 kernel proof (Sidon--Vosper) & \texttt{mlg\_last} \\
+All-$n$ linear surplus ($n \ge 4$) & $\forall\, n \ge 4$, doubling-inj.\ valid $A \ni 0$: $N \ge 2^{n-1} + 2n - 2$ & Lean~4 kernel proof (sharp at $n=4$) & \texttt{lower\_bound\_two\_pow\_add\_linear} \\
+Complete reduction of Conj.~1 & Reduces all of Conj.~1 to $n \ge 7$, $4 \le j \le n-2$, $N \le 2^n - 1$; $n \le 8$ to $j = 4$ & Lean~4 kernel proof & \texttt{root\_of\_MLG\_small\_middle}, \texttt{min\_modulus\_le\_8\_of\_j4} \\
+Odd-doubling lift & Odd $M$, valid $X \ni 0 \implies$ valid $(|X|+1)$-set mod $2M$ & Lean~4 kernel proof & \texttt{isValidMod\_oddDouble} \\
+Resolution of $n \in \{7, 8\}$ & All 192 cyclic moduli ($64..127$, $128..255$); $N_{\min}(7)=124, N_{\min}(8)=248$ & Lean~4 reduction + C++17 search + Python DP & \texttt{cyclic\_exhaustive\_n7\_n8.cpp}, \texttt{verify\_all.py} \\
+Extremizer family $Z_{2^n - 2}$ & Tight equality $|K_j| = |S_{j-1}|$ at all layers; $2A$ non-Sidon & Lean~4 (\texttt{valid\_Z14}, \texttt{valid\_Z62}) + Python & \texttt{Extra.lean}, \texttt{verify\_all.py} \\
+Structural theorems \& 4 barriers & Defect identity, $j = n-2$ small-complement, 4 obstructions & Pen-and-paper proofs + exact fixtures & Sections~\ref{sec:struct}--\ref{sec:barriers}, \texttt{verify\_all.py} \\
+\bottomrule
+\end{tabular}}
+\caption{Exact proof and verification tiers across the paper and companion archive \texttt{min-modulus-lean-certs}.}
+\label{tab:tiers}
+\end{table}
+
+All Lean~4 theorems compile in a standalone Lake package under Lean~\texttt{v4.33.1} and Mathlib~\texttt{v4.33.1} with zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}/\texttt{bv\_decide}, zero compiler warnings, and standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only (verified by \texttt{AxiomAudit.lean}).
+
+\section{Multiset-Sum Layers, Duality, and Odd-Doubling}
+\label{sec:layers}
+
+Let $G$ be a finite abelian group (primarily $G = \Zmod{N}$) and let $A \subseteq G$ be a finite subset of size $n = |A| \ge 2$ with total sum $p := \sum_{a \in A} a$. We say $A$ is \emph{valid} (written $\IsValid(A)$ when $G = \Zmod{N}$) if every multiplicity function $m : A \to \Z_{\ge 0}$ with $\sum_{a \in A} m(a) = n$ and $\sum_{a \in A} m(a) a = p$ satisfies $m(a) = 1$ for all $a \in A$. Validity is invariant under translations $a \mapsto a + c$ and automorphisms $a \mapsto u a$ ($u \in (\Zmod{N})^\times$), so we normalize $0 \in A$ whenever convenient and write $B := A \setminus \{0\}$.
+
+\begin{definition}[Multiset-sum layers]
+For $0 \le k \le n$, define three subsets of $G$:
+\begin{align*}
+  S_k(A) &:= \Bigl\{\sum_{a \in A} m(a)\,a : m : A \to \Z_{\ge 0},\; \sum_{a \in A} m(a) = k\Bigr\}, \\
+  Q_k(A) &:= \Bigl\{\sum_{a \in T} a : T \subseteq A,\; |T| = k\Bigr\}, \\
+  K_k(A) &:= \begin{cases} \emptyset & (k < 2), \\ 2A + S_{k-2}(A) & (k \ge 2), \end{cases}
+\end{align*}
+where $2A := \{2a : a \in A\}$. We also denote by $\Sigma(B) := \{\sum_{b \in T} b : T \subseteq B\}$ the full set of subset sums of $B = A \setminus \{0\}$.
+\end{definition}
+
+Every $k$-multiset from $A$ is either squarefree (contributing to $Q_k$) or contains at least one repeated element $a$ (contributing to $2a + S_{k-2} \subseteq K_k$). Validity makes this decomposition exact and enforces strict complement disjointness.
+
+\begin{lemma}[Layer decomposition and complement duality; Lean~4 \texttt{RootOfMLG.lean}]
+\label{lem:duality}
+Let $A \subseteq G$ be valid of size $n$. For every $0 \le k \le n$:
+\begin{enumerate}
+  \item $Q_k(A) \cap K_k(A) = \emptyset$, $S_k(A) = Q_k(A) \sqcup K_k(A)$, and $|Q_k(A)| = \binom{n}{k}$.
+  \item $S_k(A) \cap (p - K_{n-k}(A)) = \emptyset$, and hence
+  \begin{equation}
+    \label{eq:duality}
+    |S_k(A)| + |K_{n-k}(A)| \le |G|, \qquad |S_k(A)| + |S_{n-k}(A)| \le |G| + \binom{n}{k}.
+  \end{equation}
+  \item If $0 \in A$, then all $2^{n-1}$ subset sums of $B = A \setminus \{0\}$ are distinct: $|\Sigma(B)| = 2^{n-1}$ (\texttt{card\_SigmaB}, \texttt{card\_SigmaB\_extra}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+If $x \in Q_k \cap K_k$, then $x = \sum_{a \in T} a = 2b + s$ for some $T \in \binom{A}{k}$ and $s \in S_{k-2}$; adding $\sum_{a \in A \setminus T} a$ yields a non-squarefree $n$-multiset summing to $p$, contradicting validity. The same complement-padding argument shows distinct $k$-subsets have distinct sums ($|Q_k| = \binom{n}{k}$) and that $x \in S_k \cap (p - K_{n-k})$ produces $x + (p - x) = p$ with a repeated element in the $(n-k)$-part. For~(3), if $\sum_{U} b = \sum_{V} b$ with $|V| \le |U|$, replacing $U$ by $V$ together with $|U| - |V|$ copies of $0$ gives a second $n$-multiset summing to $p$.
+\end{proof}
+
+Define the cumulative binomial target $F(n, k) := \sum_{i=1}^k \binom{n}{i}$ (so $F(n, k) + F(n, n - k) = 2^n - 2 + \binom{n}{k}$ for $1 \le k < n$). By Lemma~\ref{lem:duality}(1), $|S_k| = \binom{n}{k} + |K_k|$. Therefore, if the \emph{Middle-Layer Growth} inequality
+\begin{equation}
+  \label{eq:mlg}
+  \mathrm{MLG}_j(A) : \qquad |K_j(A)| \ge |S_{j-1}(A)|
+\end{equation}
+holds for $j = 2, 3, \dots, k$, induction yields $|S_k(A)| \ge F(n, k)$. Substituting $k = \lfloor n/2 \rfloor$ and $n - k = \lceil n/2 \rceil$ into~\eqref{eq:duality} immediately forces
+\[
+  2^n - 2 + \binom{n}{k} = F(n, k) + F(n, n-k) \le |S_k| + |S_{n-k}| \le N + \binom{n}{k},
+\]
+whence $N \ge 2^n - 2$, and therefore $N \ge 2^n - 1$ whenever $N$ is odd! This telescoping engine is the backbone of our Lean~4 reduction.
+
+Before detailing the formal reduction, we record a constructive lifting lemma (Lean~4 \texttt{Lane1.Wave1.isValidMod\_oddDouble}) explaining why odd moduli $N = 2^m - 1$ govern even moduli via Chinese remainder lifting.
+
+\begin{proposition}[Odd-doubling product lemma; Lean~4 \texttt{isValidMod\_oddDouble}]
+\label{prop:odddouble}
+Let $M$ be odd and let $X \subset \Zmod{M}$ be valid with $0 \in X$. Define $\iota : \Zmod{M} \to \Zmod{2M}$ by $\iota(x) := (M+1)\cdot \mathrm{val}(x) \bmod 2M$ (so $\iota(x) \equiv 0 \pmod 2$ and $\iota(x) \equiv x \pmod M$). Then
+\[
+  \mathrm{oddDouble}(M, X) := \{M\} \cup \iota(X) \subset \Zmod{2M}
+\]
+is a valid subset of cardinality $|X| + 1$.
+\end{proposition}
+
+\begin{proof}[Proof idea]
+Reducing any competing $(|X|+1)$-multiset $m$ modulo $2$ forces $m(M)$ to be odd, hence $m(M) \ge 1$. Merging the remaining even number $m(M) - 1$ of copies of $M$ (which satisfy $M \equiv 0 \pmod M$) into the multiplicity of $\iota(0) = 0$ produces an $|X|$-multiset on $X$ summing to $\sum_{x \in X} x \pmod M$. Validity of $X$ forces $m(\iota(x)) = 1$ for $x \neq 0$ and $m(\iota(0)) + (m(M) - 1) = 1$, leaving $m(M) = 1$ and $m(\iota(0)) = 1$ by parity.
+\end{proof}
+
+Notice what Proposition~\ref{prop:odddouble} yields when applied to the binary set $\Bin_{2^{n-1}-1} = \{0, 1, 3, \dots, 2^{n-2}-1\} \subset \Zmod{(2^{n-1}-1)}$: it directly produces a valid $n$-set modulo $2^n - 2$, closely linked to the second tight extremizer family $Z_{2^n - 2}$ analyzed in Section~\ref{sec:struct}.
+
+\section{Machine-Checked Lean~4 Reduction and Unconditional Theorems}
+\label{sec:lean}
+
+Our standalone Lake package \texttt{lean/} (\texttt{MinModulusCerts}, Lean~\texttt{v4.33.1}, Mathlib~\texttt{v4.33.1}) imports verbatim the \texttt{FormalConjectures} predicates \texttt{IsValidMod} and \texttt{minModulus} (in \texttt{Defs.lean}) and proves 15 audited theorems listed in Table~\ref{tab:lean}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Lean~4 Theorem Identifier & Mathematical Statement & Axioms \\
+\midrule
+\texttt{Lane1.Wave1.valid\_canonical\_n3} & $\{0,1,3\} \subset \Zmod{6}$ is valid & \texttt{p, c, q} \\
+\texttt{Lane1.Wave1.isValidMod\_oddDouble} & Odd $M$, valid $X \ni 0 \implies \mathrm{oddDouble}(M,X)$ valid mod $2M$ & \texttt{p, c, q} \\
+\texttt{Lane1.RootOfMLG.min\_modulus\_uncond\_le\_4} & Conjecture~1 holds unconditionally for $n \le 4$ & \texttt{p, c, q} \\
+\texttt{Lane1.RootOfMLG.min\_modulus\_uncond\_le\_5} & Conjecture~1 holds unconditionally for $n \le 5$ & \texttt{p, c, q} \\
+\texttt{Lane1.RootOfMLG.min\_modulus\_uncond\_le\_6} & Conjecture~1 holds unconditionally for $n \le 6$ & \texttt{p, c, q} \\
+\texttt{Lane1.RootOfMLG.mlg\_last} & $\forall n \ge 3$, doubling-inj.\ valid $A \ni 0 \implies |K_{n-1}| \ge |S_{n-2}|$ & \texttt{p, c, q} \\
+\texttt{Lane1.RootOfMLG.root\_of\_MLG\_small\_middle} & $\mathrm{MLG}_{\mathrm{small\_middle}} \implies$ full Conjecture~1 & \texttt{p, c, q} \\
+\texttt{Lane1.RootOfMLG.odd\_of\_MLG\_half\_small} & $\mathrm{MLG}_{\mathrm{half\_small}} \implies \forall\,\text{odd }N,\; 2^n \le N + 1$ & \texttt{p, c, q} \\
+\texttt{Lane1.RootOfMLG.bal\_no\_anti\_of\_MLG\_half\_small} & $\mathrm{MLG}_{\mathrm{half\_small}} \implies$ balanced even no-antipodal $2^n \le 2M$ & \texttt{p, c, q} \\
+\texttt{Lane1.RootOfMLG.min\_modulus\_le\_8\_of\_j4} & $\mathrm{MLG}_{j=4, n \le 8} \implies$ Conjecture~1 for all $n \le 8$ & \texttt{p, c, q} \\
+\texttt{Lane1.RootOfMLG.card\_SigmaB} & Valid $A \ni 0 \implies |\Sigma(A \setminus \{0\})| = 2^{n-1}$ & \texttt{p, c, q} \\
+\texttt{MinModulusCerts.Extra.card\_SigmaB\_extra} & Standalone proof of $|\Sigma(A \setminus \{0\})| = 2^{n-1}$ & \texttt{p, c, q} \\
+\texttt{MinModulusCerts.Extra.lower\_bound\_two\_pow\_add\_linear} & $\forall n \ge 4$, doubling-inj.\ valid $A \ni 0 \implies 2^{n-1} + 2n - 2 \le N$ & \texttt{p, c, q} \\
+\texttt{MinModulusCerts.Extra.valid\_Z14} & $Z_{14} = \{0,1,4,6\} \subset \Zmod{14}$ is valid & \texttt{p, c, q} \\
+\texttt{MinModulusCerts.Extra.valid\_Z62} & $Z_{62} = \{0,1,16,24,28,30\} \subset \Zmod{62}$ is valid & \texttt{p, c, q} \\
+\bottomrule
+\end{tabular}}
+\caption{All 15 exported Lean~4 theorems audited by \texttt{lean/AxiomAudit.lean}. Axiom codes: \texttt{p} = \texttt{propext}, \texttt{c} = \texttt{Classical.choice}, \texttt{q} = \texttt{Quot.sound}. Zero \texttt{sorryAx}, zero \texttt{native\_decide}.}
+\label{tab:lean}
+\end{table}
+
+\subsection{Unconditional Base Layers (\texorpdfstring{$j = 2, 3$}{j = 2, 3}) and Balanced-Even Surplus}
+
+Assume $A \subset \Zmod{N}$ is valid and \emph{doubling-injective} ($\mathrm{InjOn}\,(x \mapsto 2x)\,A$).
+\begin{itemize}
+  \item \textbf{Layer $j = 2$ (\texttt{card\_K2}):} Since $K_2 = 2A$, doubling injectivity gives $|K_2| = n = |S_1|$ and $|S_2| = n + \binom{n}{2}$.
+  \item \textbf{Layer $j = 3$ (\texttt{card\_K3}):} Write $K_3 = \bigcup_{a \in A} (2a + A)$. Validity implies $A$ is a Sidon set in $\Zmod{N}$ ($a_1 + a_2 = a_3 + a_4 \implies \{a_1, a_2\} = \{a_3, a_4\}$), so any two distinct translates $2a + A$ and $2b + A$ intersect in at most one point. By inclusion--exclusion over the $n$ translates,
+  \[
+    |K_3| \ge n^2 - \binom{n}{2} = n + \binom{n}{2} = |S_2|.
+  \]
+  \item \textbf{Balanced-even $+1$ surplus (\texttt{card\_K3\_balanced\_even}):} When $N = 2M$ is even and $A$ is \emph{balanced}---meaning $A$ has $e \ge 2$ even residues and $o \ge 2$ odd residues---strict equality $|K_3| = |S_2|$ is impossible. Indeed, equality forces every $z \in K_3$ to lie in at most $2$ translates $2a + A$ and every pair $a \neq b \in A$ to satisfy $|(2a+A) \cap (2b+A)| = 1$. Whenever $2a + u = 2b + v$, $u$ and $v$ must share the same parity mod $2$. Counting ordered meetings both globally and per center yields $n(e-1) \le 4\binom{e}{2}$ and $n(o-1) \le 4\binom{o}{2}$, forcing $e = o = n/2$, which in turn contradicts $2\bigl(\binom{e}{2} + \binom{o}{2}\bigr) \ge \binom{e+o}{2}$ since $(e - o)^2 = 0 < n$. Therefore
+  \begin{equation}
+    \label{eq:bal-surplus}
+    |K_3(A)| \ge |S_2(A)| + 1.
+  \end{equation}
+\end{itemize}
+Because~\eqref{eq:bal-surplus} adds $+1$ to $|S_k|$ for all $k \ge 3$ under $\mathrm{MLG}$, the duality bound $|S_j| + |S_{n-j}| \le 2M + \binom{n}{j}$ jumps from $2^n - 2 \le 2M$ to $2^n \le 2M$, completely closing the balanced-even non-antipodal branch!
+
+\subsection{Unconditional Top-Layer Growth (\texorpdfstring{$j = n-1$}{j = n-1}) via Elementary Sidon--Vosper}
+
+\begin{theorem}[Unconditional top-layer growth; Lean~4 \texttt{mlg\_last}]
+\label{thm:mlg-last}
+For every $n \ge 3$, every modulus $N > 0$, and every valid doubling-injective $A \subset \Zmod{N}$ with $|A| = n$ and $0 \in A$, we have $|K_{n-1}(A)| \ge |S_{n-2}(A)|$.
+\end{theorem}
+
+\begin{proof}[Proof structure (formalized in \texttt{RootOfMLG.lean})]
+Let $H = \langle A \rangle \le \Zmod{N}$ and set $U := S_{n-2}(A) \subseteq H$. Using a self-contained elementary Sidon--Vosper expansion lemma (\cite{hamidoune2003vosper}, proved from scratch in Lean via atomic subsets and Sidon unique-difference counting without external Vosper imports), we obtain
+\[
+  |S_{n-1}(A)| = |U + A| \ge \min\bigl(|H| - 1,\; |S_{n-2}(A)| + n\bigr).
+\]
+Since $|S_{n-1}(A)| = n + |K_{n-1}(A)|$ by Lemma~\ref{lem:duality}(1), whenever $|S_{n-1}(A)| \ge |S_{n-2}(A)| + n$ the inequality $|K_{n-1}(A)| \ge |S_{n-2}(A)|$ holds immediately.
+
+In the remaining boundary case (\texttt{RootOfMLG.lean}, lines~7151--7251), we have $|S_{n-1}(A)| = |H| - 1$ and $|S_{n-2}(A)| + n > |H| - 1$. Because $S_{n-2}(A)$ and $R_2 := p - 2A$ are disjoint subsets of $H$ (by Lemma~\ref{lem:duality}(2)) with $|R_2| = n$, we get $|S_{n-2}(A)| + n = |H|$ and therefore $H \setminus S_{n-2}(A) = R_2$. Let $y \in H \setminus S_{n-1}(A)$ be the unique missing residue (e.g., on $Z_{14}$, where $|S_2| = 10$ and $|S_3| = 14$ so the raw Sidon--Vosper bound $13$ does not suffice alone). For every $a \in A$, $y - a \notin S_{n-2}(A)$ (else $(y - a) + a = y \in S_{n-1}(A)$), so $y - A \subseteq H \setminus S_{n-2}(A) = p - 2A$. By equal cardinality $n$, $y - A = p - 2A$, i.e., $2A = (p - y) + A$. Hence $K_{n-1}(A) = 2A + S_{n-3}(A) = (p - y) + A + S_{n-3}(A) = (p - y) + S_{n-2}(A)$, yielding exact equality $|K_{n-1}(A)| = |S_{n-2}(A)|$.
+\end{proof}
+
+\subsection{Complete Reduction of Conjecture~1 and Unconditional Resolution for \texorpdfstring{$n \le 6$}{n <= 6}}
+
+Even moduli $N = 2M$ require handling three cases beyond doubling-injective balanced sets:
+\begin{enumerate}
+  \item \textbf{Single-parity or singleton-parity sets ($e \le 1$ or $o \le 1$):} After translating $0 \in A$, if all elements are even we halve $A$ into $\Zmod{M}$. If exactly one element is odd (say $o = 1$, $e = n - 1$), halving the $n-1$ even elements produces a valid $(n-1)$-set in $\Zmod{M}$ (singleton descent). When $M = 2^{n-1} - 1$ is a tight odd core, a parity-covering argument (\texttt{tight\_odd\_parity\_cover\_of\_MLG\_upto}) and the \emph{tight-core tree constancy theorem} (\texttt{tight\_odd\_tree\_const}) rule out lifting a tight odd core to a modulus below $\minmod(n)$.
+  \item \textbf{Antipodal pairs ($2a = 2b$ for $a \neq b \in A$, so $b = a + M$):} Projecting $A$ modulo $M$ merges antipodal pairs while retaining validity on the quotient core; the odd-core tail bound $|S_{m-1}(B)| \ge 2^m - 2$ and full coverage $S_m(B) = \Zmod{(2^m - 1)}$ (\texttt{tight\_odd\_full\_of\_MLG\_upto}) rule out all antipodal configurations below $\minmod(n)$ via degree-$(m+2)$ parity coverage.
+  \item \textbf{Doubling-injective balanced sets ($e, o \ge 2$, $\mathrm{InjOn}\,(2\cdot)\,A$):} Closed by~\eqref{eq:bal-surplus} plus middle-layer growth.
+\end{enumerate}
+
+Putting all branches together inside Lean~4 gives our main formal theorems.
+
+\begin{theorem}[Unconditional $n \le 6$ and complete reduction; Lean~4 \texttt{RootOfMLG.lean}]
+\label{thm:lean-main}
+Define the sharpened middle-layer hypotheses:
+\begin{itemize}
+  \item $\mathrm{MLG}_{\mathrm{small\_middle}}$: for every $N \le 2^n - 1$ and valid doubling-injective $A \subset \Zmod{N}$ with $|A| = n \ge 7$ and $0 \in A$, $|K_j(A)| \ge |S_{j-1}(A)|$ holds for all $4 \le j \le n - 2$.
+  \item $\mathrm{MLG}_{\mathrm{half\_small}}$: the same inequality restricted to lower-half layers $4 \le j \le \lceil n/2 \rceil$ and to moduli where either $N$ is odd or $A$ is balanced ($e, o \ge 2$).
+  \item $\mathrm{MLG}_{j=4, n \le 8}$: the single case $n \in \{7, 8\}$, $j = 4$, $N \le 2^n - 1$, $N$ odd or $A$ balanced.
+\end{itemize}
+Then the following are machine-checked theorems in Lean~4:
+\begin{enumerate}
+  \item (\texttt{min\_modulus\_uncond\_le\_6}) Fonollosa's Conjecture~1 holds unconditionally for all $2 \le n \le 6$ (with zero finite enumeration for $n = 6$; small odd cores $N \in \{7, 15, 31\}$ and $N = 12$ are verified by pure kernel reduction).
+  \item (\texttt{root\_of\_MLG\_small\_middle}) $\mathrm{MLG}_{\mathrm{small\_middle}}$ implies Fonollosa's Conjecture~1 for all $n \ge 2$.
+  \item (\texttt{odd\_of\_MLG\_half\_small}, \texttt{bal\_no\_anti\_of\_MLG\_half\_small}) $\mathrm{MLG}_{\mathrm{half\_small}}$ implies $2^n \le N + 1$ for all odd $N$ and $2^n \le 2M$ for all balanced even doubling-injective sets (note that $\mathrm{MLG}_{\mathrm{half\_small}}$ completely excludes the unbalanced extremizers $Z_{2^n - 2}$).
+  \item (\texttt{min\_modulus\_le\_8\_of\_j4}) $\mathrm{MLG}_{j=4, n \le 8}$ implies Fonollosa's Conjecture~1 for all $2 \le n \le 8$.
+\end{enumerate}
+\end{theorem}
+
+Why does $n = 6$ close unconditionally with zero finite search? Because at $n = 6$, the lower layers $j = 2, 3$ are unconditional, the top layer $j = 5$ is unconditional by Theorem~\ref{thm:mlg-last}, and the lone remaining middle layer $j = 4$ satisfies $\lceil 6/2 \rceil = 3 < 4$. Hence $F(6, 3) = 6 + 15 + 20 = 41$ gives $41 + 41 = 82 \le N + \binom{6}{3} = N + 20$, forcing $N \ge 62$ directly from $j \le 3$ alone (and $N \ge 63$ for odd $N$, $N \ge 64$ for balanced even $N$ via the $+1$ surplus~\eqref{eq:bal-surplus}). Meanwhile at $N \le 63$, \texttt{mlg\_n6\_small} handles $j = 4$ directly from $|S_3| = 41$ and $|K_4| = |S_4| - 15$, closing all of $n \le 6$ inside the Lean kernel.
+
+\subsection{Unconditional All-\texorpdfstring{$n$}{n} Lower Bound \texorpdfstring{$N \ge 2^{n-1} + 2n - 2$}{N >= 2^(n-1) + 2n - 2}}
+
+While $2^{n-1}$ is the sharp ceiling for general abelian groups, doubling injectivity immediately yields an unconditional all-$n$ lower bound improving $2^{n-1}$ by $2n - 2$ and attaining exact sharpness at $n = 4$ ($14 = 2^3 + 6$).
+
+\begin{theorem}[Unconditional all-$n$ lower bound; Lean~4 \texttt{Extra.lean}]
+\label{thm:all-n-lb}
+For every $n \ge 4$, every modulus $N > 0$, and every valid doubling-injective $A \subset \Zmod{N}$ with $|A| = n$ and $0 \in A$,
+\begin{equation}
+  \label{eq:all-n-lb}
+  N \ge 2^{n-1} + 2n - 2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $B = A \setminus \{0\}$ ($|B| = n - 1$) and $p = \sum_{b \in B} b$. Consider three subsets of $\Zmod{N}$:
+\[
+  \Sigma(B), \qquad 2B := \{2b : b \in B\}, \qquad p - 2B := \{p - 2b : b \in B\}.
+\]
+By Lemma~\ref{lem:duality}(3), $|\Sigma(B)| = 2^{n-1}$. By doubling injectivity, $|2B| = |p - 2B| = n - 1$. We verify pairwise disjointness:
+\begin{enumerate}
+  \item \emph{$2B \cap \Sigma(B) = \emptyset$:} Suppose $2b = \sum_{x \in T} x$ for some $b \in B$ and $T \subseteq B$. If $|T| = 0$, then $2b = 0 = 2\cdot 0$, contradicting doubling injectivity. If $|T| = 1$, $T = \{c\}$, replacing $\{0, c\}$ by $\{b, b\}$ yields a competing $n$-multiset summing to $p$. If $|T| \ge 2$, replacing $T$ by $\{b, b\}$ plus $|T| - 2$ copies of $0$ yields a competing $n$-multiset summing to $p$.
+  \item \emph{$(p - 2B) \cap \Sigma(B) = \emptyset$:} Since $p - \Sigma(B) = \Sigma(B)$ (replacing $T$ by $B \setminus T$), $p - 2b \in \Sigma(B)$ is equivalent to $2b \in \Sigma(B)$, impossible by~(1).
+  \item \emph{$2B \cap (p - 2B) = \emptyset$:} Suppose $2b = p - 2c$, i.e., $2b + 2c = p$ with $b, c \in B$. Since $n \ge 4$, the $n$-multiset consisting of $2$ copies of $b$, $2$ copies of $c$ (or $4$ copies if $b = c$), and $n - 4$ copies of $0$ has size $n$, sum $p$, and multiplicity $\ge 2$ on $b$, contradicting validity.
+\end{enumerate}
+Summing the cardinalities of these three pairwise-disjoint subsets of $\Zmod{N}$ gives $N \ge 2^{n-1} + (n - 1) + (n - 1) = 2^{n-1} + 2n - 2$.
+\end{proof}
+
+\section{Exhaustive Cyclic Certification and Affine Rigidity for \texorpdfstring{$n \in \{7, 8\}$}{n in {7, 8}}}
+\label{sec:n78}
+
+By Theorem~\ref{thm:lean-main}(4) (\texttt{min\_modulus\_le\_8\_of\_j4}), resolving Conjecture~1 for $n \in \{7, 8\}$ reduces to checking all cyclic moduli $N \le 2^n - 1$ (specifically $64 \le N \le 127$ for $n = 7$ and $128 \le N \le 255$ for $n = 8$, since $N \ge 2^{n-1}$ already follows from Lemma~\ref{lem:duality}(3)).
+
+\subsection{Exact Prefix-Extension Criterion and Composite-Modulus Normalization}
+
+Let $P \subset \Zmod{N}$ be a valid prefix of size $m$ with sum $p_P = \sum_{a \in P} a$, and consider adding a new element $x \in (\Zmod{N}) \setminus P$. A competing $(m+1)$-multiset on $P \cup \{x\}$ has some multiplicity $r \in \{0, 1, \dots, m+1\}$ on $x$. If $r = 1$, removing $x$ leaves a competing $m$-multiset on $P$, impossible by validity of $P$. Hence $P \cup \{x\}$ is valid if and only if
+\begin{equation}
+  \label{eq:ext}
+  \forall\, r \in \{0, 2, 3, \dots, m+1\}, \qquad p_P + (1 - r)\,x \notin S_{m+1-r}(P).
+\end{equation}
+Notice that~\eqref{eq:ext} is both necessary and sufficient: every subset of a valid set is itself valid (any competing multiset on a subset pads with the remaining elements to a competing multiset on the full set).
+
+To avoid missing solutions in composite moduli $N$ where no pair difference is a unit, we normalize any $n$-set $A \subset \Zmod{N}$ by choosing a pair of distinct elements minimizing $g := \gcd(b - a, N)$. Translating $a \mapsto 0$ and multiplying by a unit $u \in (\Zmod{N})^\times$ with $u(b - a) \equiv g \pmod{N}$ puts $\{0, g\} \subseteq A$, where every other pair difference $x - y$ ($x, y \in A$) satisfies $\gcd(x - y, N) \ge g$. Thus enumerating all divisors $g \mid N$ with $g < N$ and branching on canonical extensions satisfying~\eqref{eq:ext} and the minimum-gcd filter covers \emph{every} affine orbit in $\Zmod{N}$ without loss of generality.
+
+\subsection{Independent Clean-Room Verification Results}
+
+We implemented this exact backtracking solver from scratch in clean-room C++17 (\path{src/cyclic_exhaustive_n7_n8.cpp}, compiled with \texttt{-std=c++17} \texttt{-O3} \texttt{-Wall} \texttt{-Wextra} \texttt{-Werror}) using 256-bit bitset layer DP for $S_k(P)$, and verified 100\% bit-for-bit agreement against the archived search census across all 192 moduli (all 64 moduli for $n = 7$ in 7.9\,s and all 128 moduli for $n = 8$ in $\approx 75$\,min on two cores), alongside an independent zero-dependency Python DP verifier (\path{verify_all.py}) checking every terminal set. Table~\ref{tab:n78} summarizes the complete census over all 192 cyclic moduli.
+
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Moduli Range & Minimum Valid $N$ & Conjecture $\minmod(n)$ & Valid Terminal Sets & \texttt{MLG\_j4\_le\_8} Violations \\
+\midrule
+$7$ & $64 \le N \le 127$ & $124$ & $124$ & $20$ ($10, 4, 6$ at $124, 126, 127$) & $0$ ($6$ tight at $N=127$) \\
+$8$ & $128 \le N \le 255$ & $248$ & $248$ & $36$ ($12, 6, 14, 4$ at $248, 252, 254, 255$) & $0$ ($4$ tight at $N=255$) \\
+\bottomrule
+\end{tabular}}
+\caption{Complete exhaustive cyclic census across all 192 moduli ($64..127$ for $n=7$; $128..255$ for $n=8$). All $20 + 36 = 56$ normalized terminal sets were independently verified by exact Python multiset DP and matched bit-for-bit by our clean-room C++17 solver.}
+\label{tab:n78}
+\end{table}
+
+\begin{theorem}[Exhaustive resolution and affine rigidity for $n \in \{7, 8\}$]
+\label{thm:n78}
+Across all 192 cyclic moduli $64 \le N \le 127$ ($n = 7$) and $128 \le N \le 255$ ($n = 8$):
+\begin{enumerate}
+  \item $N_{\min}(7) = 124$ and $N_{\min}(8) = 248$, establishing Fonollosa's Conjecture~1 for all $n \le 8$.
+  \item The hypothesis \texttt{MLG\_j4\_le\_8} holds with $0$ violations across all 192 moduli; all $10$ normalized premise witnesses ($6$ at $N = 127$, $4$ at $N = 255$) attain exact equality $|K_4| = |S_3|$, and $0$ balanced even valid sets ($e, o \ge 2$) exist for $N \le 2^n - 1$.
+  \item \emph{Affine rigidity:} Every one of the $20$ valid $7$-sets ($N \in \{124, 126, 127\}$) is affinely equivalent to $\Bin_7 = \{0, 1, 3, 7, 15, 31, 63\}$; every valid $8$-set at $N \in \{248, 252, 255\}$ is affinely equivalent to $\Bin_8 = \{0, 1, 3, 7, 15, 31, 63, 127\}$; and every valid $8$-set at $N = 254$ is affinely equivalent to either $\Bin_8 \bmod 254$ or the tight extremizer $Z_{254} = \{0, 1, 64, 96, 112, 120, 124, 126\}$ (all 56 normalized terminal sets are checked for affine equivalence in \path{verify_all.py}).
+\end{enumerate}
+\end{theorem}
+
+\section{Second Tight Extremizer Family and Structural Results}
+\label{sec:struct}
+
+\subsection{The Even-\texorpdfstring{$n$}{n} Tight Extremizer Family \texorpdfstring{$Z_{2^n - 2}$}{Z\_(2\^n - 2)}}
+
+A natural temptation when attacking $\mathrm{MLG}_j$ ($|K_j| = |2A + S_{j-2}| \ge |S_{j-1}|$) is to hypothesize that tight equality $|K_j| = |S_{j-1}|$ can occur only on binary orbits $\Bin_{2^n - 1}$ where $2A$ is an affine translate of $A$ (hence Sidon and valid). We exhibit concrete even-modulus counterexamples at $n \in \{4, 6, 8\}$ (and note the same reflected construction at $N = 2^n - 2$ is conjectured for all even $n \ge 4$).
+
+\begin{proposition}[Non-Sidon-$2A$ tight extremizers $Z_{14}, Z_{62}, Z_{254}$]
+\label{prop:zfamily}
+Consider the sets
+\begin{align*}
+  Z_{14} &= \{0, 1, 4, 6\} \subset \Zmod{14} \quad (n = 4), \\
+  Z_{62} &= \{0, 1, 16, 24, 28, 30\} \subset \Zmod{62} \quad (n = 6), \\
+  Z_{254} &= \{0, 1, 64, 96, 112, 120, 124, 126\} \subset \Zmod{254} \quad (n = 8),
+\end{align*}
+obtained by taking $0$, $1$, and a reflected copy of $2\cdot\Bin$ inside the even subgroup $2(\Zmod{(2^{n-1}-1)}) \subset \Zmod{(2^n - 2)}$. Each of $Z_{14}, Z_{62}, Z_{254}$ is valid and doubling-injective (\texttt{valid\_Z14}, \texttt{valid\_Z62} in Lean~4; $Z_{254}$ verified in \path{verify_all.py}), attains exact layer equality $|K_j| = |S_{j-1}|$ for \textbf{every} $2 \le j \le n - 1$, yet $2A$ is \emph{neither} a translate of $A$ \emph{nor} a Sidon set.
+\end{proposition}
+
+Table~\ref{tab:extremizers} contrasts the exact layer profiles and $|2A + 2A|$ sizes of $Z_{14}, Z_{62}, Z_{254}$, $\Bin_{63}, \Bin_{255}$, and a third non-binary tight witness at $N = 64, n = 6$ ($A = \{0, 22, 30, 39, 46, 50\}$, where $|K_3| - |S_2| = 1$ yet $|K_4| = |S_3|$ and $|K_5| = |S_4|$).
+
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrcccl@{}}
+\toprule
+Fixture & $n$ & $N$ & $2A \sim A$? & $2A$ Sidon? & $|2A + 2A|$ vs $\binom{n+1}{2}$ & Layer gaps $|K_j| - |S_{j-1}|$ ($j = 2 \dots n-1$) \\
+\midrule
+$Z_{14}$ & 4 & 14 & No & No & $7 < 10$ & $0, 0$ \\
+$Z_{62}$ & 6 & 62 & No & No & $16 < 21$ & $0, 0, 0, 0$ \\
+$\Bin_{63}$ & 6 & 63 & Yes & Yes & $21 = 21$ & $0, 0, 0, 0$ \\
+$N_{64,\mathrm{tight}}$ & 6 & 64 & No & No & $16 < 21$ & $0, 1, 0, 0$ \\
+$Z_{254}$ & 8 & 254 & No & No & $29 < 36$ & $0, 0, 0, 0, 0, 0$ \\
+$\Bin_{255}$ & 8 & 255 & Yes & Yes & $36 = 36$ & $0, 0, 0, 0, 0, 0$ \\
+\bottomrule
+\end{tabular}}
+\caption{Exact layer-gap and $2A$-Sidon profiles of tight extremizers (verified in \texttt{verify\_all.py}).}
+\label{tab:extremizers}
+\end{table}
+
+On $Z_{62}$, $2A = \{0, 2, 32, 48, 56, 60\} \equiv \{0, 2, 32, -14, -6, -2\} \pmod{62}$, so $0 + 0 = 2 + 60 \pmod{62}$ and $|2A + 2A| = 16 < 21$. Thus any general proof of $\mathrm{MLG}_j$ that invokes Sidonness of $2A$ is false on $Z_{2^n - 2}$ (which is precisely why $\mathrm{MLG}_{\mathrm{half\_small}}$ in Theorem~\ref{thm:lean-main}(3) restricts to odd $N$ or balanced even $A$, excluding $Z_{2^n - 2}$ cleanly).
+
+\subsection{Exact Complement-Defect Identity and the \texorpdfstring{$j = n - 2$}{j = n - 2} Small-Complement Theorem}
+
+For any valid doubling-injective $A \subseteq G$ of size $n$, set $K_0 = K_1 = \emptyset$ and define the layer surpluses and complement-hole counts:
+\[
+  \sigma_j := |K_j| - |S_{j-1}|, \qquad E_k := G \setminus \bigl(S_k \cup (p - S_{n-k})\bigr), \qquad e_k := |E_k|.
+\]
+Since $p - Q_{n-k} = Q_k \subseteq S_k$ and $S_k \cap (p - K_{n-k}) = \emptyset$, we have $e_k = |G| - |S_k| - |K_{n-k}| = e_{n-k}$. Subtracting consecutive values of $e_k$ and applying $|S_i| - |K_i| = \binom{n}{i}$ gives the exact identity
+\begin{equation}
+  \label{eq:comp-id}
+  \sigma_j = \sigma_{n-j+1} + e_{j-1} - e_j \qquad (2 \le j \le n - 1).
+\end{equation}
+At $j = 3$, let $D := 2A$ ($|D| = n$), let $N_r$ count elements of $K_3 = D + A$ covered by exactly $r$ translates $d + A$ ($d \in D$), let $q$ count disjoint pairs of translates $d_1 + A, d_2 + A$, and let $P \subset K_3$ be the set of multiplicity-$1$ ("private") points. Double counting incidences and pairs of translates (using $|(d_1+A) \cap (d_2+A)| \le 1$ by Sidonness) gives:
+\begin{equation}
+  \label{eq:cubic-defect}
+  \sigma_3 = q + \sum_{r \ge 3} \binom{r-1}{2} N_r, \qquad |P| = n + 2\sigma_3 + \sum_{r \ge 3} (r - 2) N_r \le n + 3\sigma_3.
+\end{equation}
+
+\begin{theorem}[Small-complement theorem at $j = n - 2$]
+\label{thm:small-comp}
+Let $A \subseteq G$ be valid and doubling-injective of size $n \ge 6$, with $\sigma := \sigma_3$ and $h := e_{n-3}$. Then $\sigma_{n-2} = |K_{n-2}| - |S_{n-3}| \ge 0$ holds whenever:
+\begin{enumerate}
+  \item $(\sigma, h) \in \{(0, 1), (0, 2), (0, 3), (1, 0), (1, 1)\}$, or
+  \item $(\sigma, h) = (0, 0)$, $n$ is even, and $p \notin 2G$.
+\end{enumerate}
+In particular, at $n = 6$, $\mathrm{MLG}_4$ holds unconditionally in every finite abelian group $G$ of order $|G| \le 65$ (covering $Z_{62}$ and $\Bin_{63}$ without machine search).
+\end{theorem}
+
+\begin{proof}
+Set $X := G \setminus (p - S_{n-3})$, $Y := G \setminus (p - S_{n-2})$, and $H := X \setminus K_3$. Validity implies $D \subseteq Y$, $K_3 \subseteq X$, and $Y + A \subseteq X$, with $|H| = h$ and $|Y \setminus D| = e_{n-2}$. By~\eqref{eq:comp-id}, $\sigma_{n-2} = \sigma + h - e_{n-2}$, so it suffices to prove $|Y \setminus D| \le \sigma + h$.
+
+Any additional translate $T = y + A$ ($y \in Y \setminus D$) has $b := |T \cap H|$ points in $H$ and $n - b$ points in $K_3$. Since $T$ meets each of the $n$ translates $d + A$ ($d \in D$) in at most $1$ point, total incidences satisfy $2(n - b - |T \cap P|) + |T \cap P| \le n$, whence
+\begin{equation}
+  \label{eq:priv}
+  |T \cap P| \ge n - 2b.
+\end{equation}
+\emph{Case $\sigma = 0, 1 \le h \le 3$:} Here $|P| = n$. Two translates with $b \le 1$ would share at least $2(n-2) - n = n - 4 \ge 2$ points in $P$, contradicting Sidonness; thus at most one translate has $b \le 1$. If $h = 1$, $|Y \setminus D| \le 1$. If $h = 2$, at most one additional translate can use both points of $H$, giving $|Y \setminus D| \le 2$. If $h = 3$, a translate with $b = 3$ precludes any other with $b \ge 2$ (sharing $\ge 2$ holes), giving $\le 2$; otherwise translates with $b = 2$ use distinct pairs of $H$, so any two meet in $H$ and must be disjoint on $P$. Three such translates occupy $\ge 3(n - 4)$ points of $P$: impossible for $n > 6$, and for $n = 6$ they exhaust $P$, barring any $b \le 1$ translate (which needs $\ge 4$ points of $P$ but meets each of the three in $\le 1$ point). Hence $|Y \setminus D| \le h$.
+
+\emph{Case $\sigma = 1, h \le 1$:} Here $|P| \le n + 3$. At most one translate has $b = 0$ (needing $n$ points of $P$, since $2n - (n+3) = n - 3 \ge 3 > 1$). If $h = 1$, translates with $b = 1$ share the single hole and are disjoint on $P$ with size $\ge n - 2$, so at most two exist; if two exist, they leave $\le (n+3) - 2(n-2) = 7 - n \le 1$ uncovered point of $P$, preventing any $b = 0$ translate (which can take at most $2 + 1 = 3 < n$ points of $P$). Thus $|Y \setminus D| \le 1 + h$.
+
+\emph{Case $\sigma = h = 0$, $n$ even, $p \notin 2G$:} Any $T = y + A$ ($y \in Y \setminus D$) has $b = 0$ and $|T \cap P| \ge n = |P|$, so $T = P$. In $\F_2[G]$, $f := \sum_{a \in A} [a]$ satisfies $f^2 = \sum_{d \in D}[d]$, and because every point of $K_3 \setminus P$ has multiplicity $2$ (by~\eqref{eq:cubic-defect}), $f^3 = \sum_{x \in P}[x] = [y]f$. Projecting to $\F_2[G/2G]$, where $f^2 = n \cdot [0] = 0$ ($n$ even), yields $[y]\bar{f} = 0$, hence $\bar{f} = 0$: every coset of $2G$ contains evenly many elements of $A$, forcing $p \in 2G$, contradiction.
+
+Finally, at $n = 6$, $|G| = |S_3| + |K_3| + e_3 = (41 + \sigma) + (21 + \sigma) + h = 62 + 2\sigma + h$. Every $|G| \le 65$ falls into one of the proved cases except $(\sigma, h) = (0, 0)$ with $p \in 2G$: if $2x = p$, then $x \notin S_3$ (else doubling gives a repeated $6$-multiset for $p$), so $x = p - x \in E_3$, contradicting $h = 0$.
+\end{proof}
+
+\subsection{Two-Layer Surplus Bridge and Sharp Hypothesis Boundary}
+
+Write $H_k := |S_k|$, $h_k := H_k - H_{k-1}$, and $d_k := |K_k| - |S_{k-2}| = h_k + h_{k-1} - \binom{n}{k}$, with excess $E_k^{\mathrm{cum}} := H_k - F(n, k)$ satisfying $E_k^{\mathrm{cum}} - E_{k-2}^{\mathrm{cum}} = d_k - \binom{n}{k-1}$. Summing $E_k^{\mathrm{cum}}$ at $k = \lfloor n/2 \rfloor$ and $n - k$ shows that the strictly weaker two-layer surplus inequality
+\[
+  \text{(C1)}\quad d_k \ge \binom{n}{k-1} + \sigma_3\,\mathbf{1}_{k=4} \quad (4 \le k \le \lceil n/2 \rceil),
+  \qquad
+  \text{(C2)}\quad E_{n-1}^{\mathrm{cum}} \ge 0 \text{ on } N = 2^n - 1
+\]
+suffices to feed into our Lean~4 reduction and close Conjecture~1 for all $n$. Moreover, a minimal counterexample to $\mathrm{MLG}$ cannot decompose as an axes-supported direct product $(A_1 \times \{0\}) \cup (\{0\} \times A_2)$ in $G_1 \times G_2$.
+
+We also pinpoint the sharp hypothesis boundary of $\mathrm{MLG}_4$: \emph{pure Sidonness plus doubling injectivity does not suffice.} In $\Zmod{59}$, the Sidon $7$-set $A = \{0, 1, 15, 25, 43, 52, 55\}$ has $|S_2| = 28$ yet $|K_4| = 57 < 58 = |S_3|$. Similarly, even full validity requires $j < n$: at $n = 4, N = 15$, $A = \{0, 1, 4, 6\}$ is valid yet $|K_4| = 14 < 15 = |S_3|$ (both verified in \texttt{verify\_all.py}).
+
+\section{Four Structural Barriers for General \texorpdfstring{$n$}{n}}
+\label{sec:barriers}
+
+To guide future work on $n \ge 9$, we document four exact barriers that rule out natural proof architectures.
+
+\subsection{Barrier 1: Group-Free Sets and the Erd\H{o}s--Moser / Harper Ceiling}
+As noted in Section~\ref{sec:intro}, $\{0, e_1, \dots, e_{n-1}\} \subset (\Zmod{2})^{n-1}$ caps all group-agnostic methods at $2^{n-1}$. More subtly, rewriting $\mathrm{MLG}_j$ as $|S_{j-1} + A| - |S_{j-1}| \ge \binom{n}{j}$ suggests proving a Harper-type vertex isoperimetric inequality $|U + A| - |U| \ge \binom{n}{j}$ for \emph{arbitrary} sets $U$ of size $|S_{j-1}|$. Observe the exact implication direction carefully: validity of $A = \{0, a_1, \dots, a_{n-1}\} \subset [0, d] \subset \Z$ implies that $A \setminus \{0\}$ has $2^{n-1}$ distinct subset sums (Lemma~\ref{lem:duality}(3)), whereas the converse is false (e.g., $\{1, 2\}$ has distinct subset sums yet $\{0, 1, 2\}$ is invalid because $0 + 1 + 2 = 1 + 1 + 1$). Taking the integer interval $U = [0, |S_{j-1}| - 1]$ gives $|U + A| - |U| = d$; consequently, (i)~any proof of arbitrary-$U$ Harper relying solely on distinct subset sums would yield $d \ge \binom{n}{\lfloor n/2 \rfloor}$ for all distinct-subset-sum sets---more than twice as strong as the best known bound of Dubroff--Fox--Xu~\cite{dubroff2021distinct} for the open Erd\H{o}s--Moser problem---and (ii)~even restricted to valid integer sets, arbitrary-$U$ Harper would force $d \ge \binom{n}{\lfloor n/2 \rfloor}$ for every valid set in $[0, d]$. Any viable proof of $\mathrm{MLG}_j$ must therefore exploit the specific structure of $U = S_{j-1}(A)$.
+
+\subsection{Barrier 2: Pure Apolarity and Cayley--Bacharach without Group Structure}
+In characteristic $0$, the character group $\Gamma = \widehat{G}$ of a finite abelian group $G$ embeds into projective space $\mathbb{P}^{n-1}(\mathbb{C})$ via $\chi \mapsto [\chi(a_0) : \dots : \chi(a_{n-1})]$ ($|\Gamma| = N$), and its homogeneous coordinate ring $R = \mathbb{C}[y_1,\dots,y_n]/I(\Gamma)$ encodes the multiset-sum layers with $I(\Gamma) \subseteq (y_1^2, \dots, y_n^2)$ (validity), $I(\Gamma)_2 = 0$ (Sidon + doubling injectivity), $\dim R_j = |S_j|$, and $\dim ((y_a^2)R)_j = |K_j|$. One might hope these purely algebro-geometric properties in $\mathbb{P}^{n-1}(\mathbb{C})$ (together with the Cayley--Bacharach property) force $|\Gamma| \ge 2^n - 2$. They do not:
+\begin{itemize}
+  \item At $n = 4$, the $11$ points $\{\pm 1\}^3 \cup \{[1:i:1:1], [1:1:i:1], [1:1:1:i]\} \subset \mathbb{P}^3(\mathbb{C})$ (with first homogeneous coordinate $1$ on the sign cube) satisfy $I(\Gamma) \subseteq (y_a^2)$ and $I(\Gamma)_2 = 0$, yet $11 < 14$.
+  \item For every $n \ge 5$, taking the sign cube $\{[1 : \varepsilon_1 : \dots : \varepsilon_{n-1}] : \varepsilon_r \in \{\pm 1\}\} \subset \mathbb{P}^{n-1}(\mathbb{C})$ (which has $2^{n-1}$ distinct points in characteristic $0$) together with $n - 2$ generic points on each of the $n - 1$ coordinate lines through $[1:\dots:1]$ yields $2^{n-1} + (n-1)(n-2) < 2^n - 2$ points satisfying $I(\Gamma) \subseteq (y_a^2)$, $I(\Gamma)_2 = 0$, \emph{and} the Cayley--Bacharach property.
+\end{itemize}
+These non-group sets evade Conjecture~1 because they combine a sign subgroup of size $2^{n-1}$ with $O(n^2)$ zero-weight points violating Lagrange's theorem.
+
+\subsection{Barrier 3: Degree-4 Squarefree / Quartic Monomial Counting Obstruction}
+Consider relaxing the homogeneous ideal $I(\Gamma)$ to a degree-$4$ monomial counting argument on $m = n - 1$ affine variables that tracks only the squarefree quotient up to degree $3$ plus pure fourth powers. The resulting degree-$4$ monomial count
+\[
+  d_4(n) := \binom{m}{4} + m + \binom{n}{3} - \binom{n}{4} = \binom{n}{2} < \binom{n}{3} \qquad (\forall\, n \ge 7)
+\]
+(verified algebraically and numerically for $n = 7 \dots 12$ in \path{verify_all.py}: $d_4(7) = 21 < 35$, $d_4(8) = 28 < 56$, etc.) falls strictly short of the $\binom{n}{3}$ target needed to beat $|S_3| - |Q_4|$ for all $n \ge 7$. Thus coarse degree-$4$ monomial counting without explicit binomial cancellation relations cannot close $\mathrm{MLG}_4$ for $n \ge 7$.
+
+\subsection{Barrier 4: Cohn--Elkies / Delsarte Pair-Correlation LP on the Relation Lattice}
+Let $\Lambda_0 := \{z \in \Z^n : \sum_{i=0}^{n-1} z_i = 0\}$ and define the relation lattice $\Lambda := \{z \in \Lambda_0 : \sum_{i=0}^{n-1} z_i a_i = 0 \text{ in } G\}$, of index $[\Lambda_0 : \Lambda] = |\langle A \rangle| \le N$. Then $A$ is \emph{valid and doubling-injective} if and only if $\Lambda \cap (\mathcal{F}_n \setminus \{0\}) = \emptyset$, where $\mathcal{F}_n \subset \Lambda_0$ consists of all $z \in \Lambda_0$ with $\max z \le 1$ or $\min z \ge -1$, together with all permutations of $(-2, 0, \dots, 0, 2)$.
+
+By Poisson summation~\cite{cohn2003new}, any finitely supported even function $f : \Lambda_0 \to \R$ with $f(0) = 1$, $f(z) \le 0$ for all $z \in \Lambda_0 \setminus \mathcal{F}_n$, and $\widehat{f}(\theta) = \sum_{z \in \Lambda_0} f(z) e^{i\langle z, \theta \rangle} \ge 0$ for all $\theta \in (\R/2\pi\Z)^n$ implies the lower bound
+\[
+  N \ge |\langle A \rangle| \ge \widehat{f}(0) = \sum_{z \in \Lambda_0} f(z)
+\]
+for every \textbf{doubling-injective} valid $n$-set $A \subset G$ (note that the minimum doubling-injective modulus $N_{\min}^{\mathrm{dbl}}(n)$ equals $7$ at $n=3$, $14$ at $n=4$, $30$ at $n=5$, and $62$ at $n=6$, strictly above $\minmod(n) = 6, 12, 28, 60$ because non-doubling-injective antipodal sets achieve $\minmod(n)$!).
+
+Furthermore, the anchored non-colliding set
+\[
+  \mathcal{S}_n := \Bigl\{\bigl(-\sum b_i,\, b_1, \dots, b_{n-1}\bigr) : b \in \{0,1\}^{n-1}\Bigr\}
+  \;\cup\; \{(-2, 2e_b)\} \;\cup\; \{(-(n-3), \mathbf{1} - 2e_b)\} \subset \Lambda_0
+\]
+has cardinality $2^{n-1} + 2n - 2$ and satisfies $(\mathcal{S}_n - \mathcal{S}_n) \subseteq \mathcal{F}_n$ for every $n \ge 4$ (verified for $n = 4 \dots 9$ in \path{verify_all.py}), providing an explicit single-square Fourier proof of Theorem~\ref{thm:all-n-lb} via $f = |\mathcal{S}_n|^{-1} (\mathbf{1}_{\mathcal{S}_n} * \mathbf{1}_{-\mathcal{S}_n})$. At $n = 4$, \path{verify_all.py} verifies directly that the exact integer autocorrelation weights $14 f_4$ take the values $14, 6, 5, 2, 2, 1$ on the six signed permutation orbits of $\mathcal{F}_4$, summing to $196 = 14^2$.
+
+Table~\ref{tab:ce} separates our \emph{proved} single-square bound $|\mathcal{S}_n|$ from exploratory, support-limited numerical cutting-plane LP computations (computed separately without a bundled dual certificate).
+
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & Proved $|\mathcal{S}_n| = 2^{n-1} + 2n - 2$ & Numerical $\mathrm{LP}_{\mathrm{forb}}^*$ & Numerical $\mathrm{LP}_{\mathrm{CE}}^*$ ($\max|z_i| \le 5$) & Doubling-Inj.\ $N_{\min}^{\mathrm{dbl}}(n)$ ($\minmod$) \\
+\midrule
+$3$ & --- & $7.000$ (exact) & $7.000$ & $7$ ($6$) \\
+$4$ & $14$ (exact) & $14.000$ (exact) & $14.000$ & $14$ ($12$) \\
+$5$ & $24$ & $80/3 \approx 26.67$ & $28.26$ & $30$ ($28$) \\
+$6$ & $42$ & $52.16$ & $54.41$ & $62$ ($60$) \\
+$7$ & $76$ & --- & --- & $126$ ($124$) \\
+\bottomrule
+\end{tabular}}
+\caption{Relation-lattice Cohn--Elkies bounds for \textbf{doubling-injective} valid sets. Column~2 is proved unconditionally for all $n \ge 4$ (Theorem~\ref{thm:all-n-lb}; exact $14 f_4$ weights verified in \texttt{verify\_all.py}). Columns~3--4 marked ${}^*$ are unbundled numerical cutting-plane LP observations with bounded support ($\max|z_i| \le 5$), included as empirical context; whether unrestricted pair-correlation $\mathrm{LP}_{\mathrm{CE}}(n)$ clears $N_{\min}^{\mathrm{dbl}}(n)$ for $n \ge 6$ without an explicit dual barrier remains open.}
+\label{tab:ce}
+\end{table}
+
+Thus, the explicit single-square family $\mathcal{S}_n$ yields a clean all-$n$ bound $2^{n-1} + 2n - 2$ (sharp at $n = 4$), while numerical cutting-plane experiments suggest that pair-correlation linear programming on bounded support stalls below $60$ at $n = 6$; proving a formal upper ceiling on unrestricted $\mathrm{LP}_{\mathrm{CE}}(n)$ (or breaking past it via torsion/Lagrange or $3$-point constraints) remains an open problem.
+
+\section{Reproducibility and Independent Verification}
+\label{sec:repro}
+
+The companion archive \texttt{min-modulus-lean-certs} is completely self-contained and ships with cryptographic checksums (\texttt{SHA256SUMS}) and deterministic offline verification:
+\begin{enumerate}
+  \item \textbf{Zero-dependency offline audit ($\approx 1$\,s):} Running \texttt{python3 -O -B verify\_all.py} checks every SHA-256 hash, audits all Lean~4 sources for zero forbidden tokens, independently DP-verifies all 56 normalized terminal valid sets and 192 modulus summary rows for $n \in \{7, 8\}$, verifies affine rigidity, checks all tight extremizers and barrier fixtures ($Z_{14}, Z_{62}, Z_{254}, \Bin_{63}, N_{64,\mathrm{tight}}, \mathcal{S}_n$, monomial Gr\"obner, pure-Sidon $n=7, N=59$, $n=4, N=15$), and executes three adversarial negative controls.
+  \item \textbf{Clean-room C++17 replay ($\approx 8$\,s for $n = 7$):} Passing \texttt{--run-cpp-n7} compiles \texttt{src/cyclic\_exhaustive\_n7\_n8.cpp} with \texttt{-std=c++17 -O3 -Wall -Wextra -Werror} and verifies bit-for-bit agreement on $n = 7$ ($64 \le N \le 127$); the full $n = 8$ sweep ($128 \le N \le 255$) can be replayed with the same binary.
+  \item \textbf{Standalone Lean~4 kernel check:} Inside \texttt{lean/}, \texttt{lake exe cache get \&\& lake build \&\& lake env lean AxiomAudit.lean} builds the entire library against Lean~\texttt{v4.33.1} + Mathlib~\texttt{v4.33.1}~\cite{demoura2021lean4} and prints the exact axiom list for all 15 theorems in Table~\ref{tab:lean}.
+\end{enumerate}
+
+\section*{Acknowledgments}
+Third-party problem definitions in \texttt{lean/MinModulusCerts/Defs.lean} are adapted verbatim from Google DeepMind's \texttt{FormalConjectures} repository under the Apache-2.0 license (attributed in \texttt{NOTICE}). The problem statement follows Fonollosa~\cite{fonollosa2026minmodulus}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
