@@ -8,13 +8,14 @@ authors:
     email: christopherhamiltonresearch@gmail.com
     affiliation: "Independent Researcher"
 date-released: 2026-11-30
-version: "1.0.0"
+version: "1.1.0"
+doi: "10.5281/zenodo.24685638"
 license:
   - MIT
   - CC-BY-4.0
   - Apache-2.0
 repository-code: "https://github.com/hamiltoneyeinc/min-modulus-lean-certs"
-abstract: "Standalone Lean 4 (v4.33.1, Mathlib) formalization (8,830 lines, 15 audited theorems, zero sorry, standard axioms only) and dual-verified computational certificates for Fonollosa's Unique Multiset-Sum Minimum-Modulus Conjecture (arXiv:2607.08366, Conjecture 1). Proves Conjecture 1 unconditionally in Lean 4 for all n <= 6 (zero finite enumeration for n = 6), proves top-layer middle-layer growth |K_{n-1}| >= |S_{n-2}| for all n >= 3 via elementary Sidon-Vosper, proves N >= 2^{n-1} + 2n - 2 for all n >= 4 (doubling-injective), reduces 100% of Conjecture 1 to small-modulus middle layers (n >= 7, 4 <= j <= n-2, N <= 2^n - 1), closes n in {7, 8} across all 192 cyclic moduli (20 + 36 = 56 terminal sets, N_min(7)=124, N_min(8)=248) paired with Lean's min_modulus_le_8_of_j4, documents the tight extremizers Z_14, Z_62, Z_254, and analyzes four structural barriers."
+abstract: "Standalone Lean 4 (v4.33.1, Mathlib) formalization (9,255 lines, 133 audited declarations, zero sorry, zero native_decide, standard axioms only) and dual-verified computational certificates for Fonollosa's Unique Multiset-Sum Minimum-Modulus Conjecture (arXiv:2607.08366, Conjecture 1). Proves Conjecture 1 unconditionally in Lean 4 for all n <= 6, proves |K_{n-1}| >= |S_{n-2}| for all n >= 3, proves N >= 2^{n-1} + 2n - 2 for all n >= 4 (doubling-injective), reduces Conjecture 1 to middle layers, kernel-certifies Z_14, Z_62, Z_254 (validity, non-translate doubling, exact layer tightness), Bin63, N64_tight, upper bounds at (7,124) and (8,248), and Barrier 1 & 4 fixtures, paired with clean-room C++17 exhaustive verification for n in {7, 8}."
 keywords:
   - Lean 4
   - Mathlib
