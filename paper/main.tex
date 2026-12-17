@@ -84,7 +84,7 @@ Fonollosa's Unique Multiset-Sum Conjecture}
 
 \begin{abstract}
 \noindent
-Let $A$ be a set of $n \ge 2$ residues modulo $N$. Call $A$ valid if the all-ones multiset is the only $n$-element multiset drawn from $A$ whose sum is $\sum_{a \in A} a$ modulo $N$. Fonollosa conjectured that every valid set needs $N \ge 2^n - 2^{\lfloor \log_2 n \rfloor}$, a bound that his recursive construction attains. The conjecture is open for $n \ge 9$. We prove it for $n \le 6$ in Lean~4 without enumerating $6$-element sets, and we reduce it, also in Lean, to one family of inequalities $|K_j| \ge |S_{j-1}|$ between multiset-sum layers on moduli $N \le 2^n - 1$. For $n \le 8$ the reduction needs only the layer $j = 4$. An exhaustive cyclic search over all 192 moduli with $n \in \{7, 8\}$ finds no violation of that layer and gives $N_{\min}(7) = 124$ and $N_{\min}(8) = 248$. Lean also proves the top-layer inequality for every $n \ge 3$ and the bound $N \ge 2^{n-1} + 2n - 2$ for doubling-injective sets. The sets $Z_{14}$, $Z_{62}$ and $Z_{254}$ attain equality at every layer although $2A$ is neither a translate of $A$ nor a Sidon set, so a general proof cannot rely on Sidon structure of $2A$. We add a complement-defect identity and four barriers to natural proof strategies. The Lean package has 9,255 lines and 133 audited declarations, with no \texttt{sorry} and only the standard axioms.
+Let $A$ be a set of $n \ge 2$ residues modulo $N$. Call $A$ valid if the all-ones multiset is the only $n$-element multiset drawn from $A$ whose sum is $\sum_{a \in A} a$ modulo $N$. Fonollosa conjectured that every valid set needs $N \ge 2^n - 2^{\lfloor \log_2 n \rfloor}$, a bound that his recursive construction attains. The conjecture is open for $n \ge 9$. We prove it for $n \le 6$ in Lean~4 without enumerating $6$-element sets, and we reduce it, also in Lean, to one family of inequalities $|K_j| \ge |S_{j-1}|$ between multiset-sum layers on moduli $N \le 2^n - 1$. For $n \le 8$ the reduction needs only the layer $j = 4$. An exhaustive cyclic search over all 192 moduli with $n \in \{7, 8\}$ finds no violation of that layer and gives $N_{\min}(7) = 124$ and $N_{\min}(8) = 248$. Lean also proves the top-layer inequality for doubling-injective valid sets with $n \ge 3$ and the bound $N \ge 2^{n-1} + 2n - 2$ for doubling-injective valid sets with $n \ge 4$. The sets $Z_{14}$, $Z_{62}$ and $Z_{254}$ attain equality at every layer although $2A$ is neither a translate of $A$ nor a Sidon set, so a general proof cannot rely on Sidon structure of $2A$. We add a complement-defect identity and four barriers to natural proof strategies. The Lean package has 9,255 lines and 133 audited declarations, with no \texttt{sorry} and only the standard axioms.
 \end{abstract}
 
 \section{Introduction}
@@ -297,11 +297,7 @@ Since $|S_{n-1}(A)| = n + |K_{n-1}(A)|$ by Lemma~\ref{lem:duality}(1), the claim
 The remaining boundary case is lines 7151 to 7251 of \path{RootOfMLG.lean}. There $|S_{n-1}(A)| = |H| - 1$ and $|S_{n-2}(A)| + n > |H| - 1$. The sets $S_{n-2}(A)$ and $R_2 := p - 2A$ are disjoint subsets of $H$ by Lemma~\ref{lem:duality}(2), and $|R_2| = n$, so $|S_{n-2}(A)| + n = |H|$ and $H \setminus S_{n-2}(A) = R_2$. Let $y$ be the unique residue of $H$ outside $S_{n-1}(A)$. For example, on $Z_{14}$ we have $|S_2| = 10$ and $|S_3| = 14$, so the Sidon--Vosper bound $13$ alone does not suffice. For every $a \in A$, $y - a \notin S_{n-2}(A)$, since otherwise $y = (y - a) + a \in S_{n-1}(A)$. So $y - A \subseteq H \setminus S_{n-2}(A) = p - 2A$, and equal sizes give $y - A = p - 2A$, that is, $2A = (p - y) + A$. Hence $K_{n-1}(A) = 2A + S_{n-3}(A) = (p - y) + S_{n-2}(A)$, and $|K_{n-1}(A)| = |S_{n-2}(A)|$.
 \end{proof}
 
-\subsection{Complete Reduction}
-
-Even moduli $N = 2M$ need three branches, summarized in Table~\ref{tab:branches}. After a translation we may assume $0 \in A$.
-
-\begin{table}[!htbp]
+\begin{table}[!t]
 \centering
 \footnotesize
 \begin{tabular}{@{}L{2.7cm}L{2.9cm}L{6.0cm}L{3.5cm}@{}}
@@ -317,7 +313,9 @@ Balanced, doubling-injective & $e, o \ge 2$, no antipodal pair & The surplus~\eq
 \label{tab:branches}
 \end{table}
 
-Putting all branches together inside Lean gives the main formal theorems.
+\subsection{Complete Reduction}
+
+Even moduli $N = 2M$ need three branches, summarized in Table~\ref{tab:branches}. After a translation we may assume $0 \in A$. Putting all branches together inside Lean gives the main formal theorems.
 
 \begin{theorem}[Unconditional $n \le 6$ and complete reduction; Lean \texttt{RootOfMLG.lean}]
 \label{thm:lean-main}
@@ -340,7 +338,7 @@ Why does $n = 6$ close with no search over $6$-element sets? At $n = 6$ the laye
 
 \subsection{Linear Surplus Bound}
 
-The value $2^{n-1}$ is the best bound for general abelian groups, but doubling injectivity improves it by $2n - 2$ for every $n$, with equality at $n = 4$, where $14 = 2^3 + 6$.
+The value $2^{n-1}$ is the best bound for general abelian groups, but doubling injectivity improves it by $2n - 2$ for every $n \ge 4$, with equality at $n = 4$, where $14 = 2^3 + 6$.
 
 \begin{theorem}[Unconditional all-$n$ lower bound; Lean \texttt{Extra.lean}]
 \label{thm:all-n-lb}
@@ -576,11 +574,11 @@ To guide work on $n \ge 9$, we record four barriers that rule out natural proof 
 
 As noted in Section~\ref{sec:intro}, the set $\{0, e_1, \dots, e_{n-1}\} \subset (\Zmod{2})^{n-1}$ caps all group-agnostic methods at $2^{n-1}$. The Lean theorem \lean{barrier1_erdos_moser_non_monotone} checks the case $n = 4$: in $(\Zmod{2})^3$ the set $\{0, e_1, e_2, e_3\}$ satisfies the validity condition and has $|A + A| = 7$, so $|A + A| - |A| = 3 < \binom{4}{2} = 6$.
 
-More subtly, rewriting $\MLG_j$ as $|S_{j-1} + A| - |S_{j-1}| \ge \binom{n}{j}$ suggests a Harper-type vertex isoperimetric inequality $|U + A| - |U| \ge \binom{n}{j}$ for \emph{arbitrary} sets $U$ of size $|S_{j-1}|$. The direction of implication matters. Validity of $A = \{0, a_1, \dots, a_{n-1}\} \subset [0, d] \subset \Z$ implies that $A \setminus \{0\}$ has $2^{n-1}$ distinct subset sums (Lemma~\ref{lem:duality}(3)), but the converse fails: $\{1, 2\}$ has distinct subset sums, yet $\{0, 1, 2\}$ is invalid because $0 + 1 + 2 = 1 + 1 + 1$. The integer interval $U = [0, |S_{j-1}| - 1]$ gives $|U + A| - |U| = d$. Consequently, (i)~a proof of arbitrary-$U$ Harper that uses only distinct subset sums would give $d \ge \binom{n}{\lfloor n/2 \rfloor}$ for every set of $n - 1$ positive integers with distinct subset sums, close to twice the bound $\binom{n-1}{\lfloor (n-1)/2 \rfloor}$ of \citet{dubroff2021distinct} for the open Erd\H{o}s distinct subset sums problem; and (ii)~even restricted to valid integer sets, arbitrary-$U$ Harper would force $d \ge \binom{n}{\lfloor n/2 \rfloor}$ for every valid set in $[0, d]$. A viable proof of $\MLG_j$ must therefore use the specific structure of $U = S_{j-1}(A)$.
+More subtly, rewriting $\MLG_j$ as $|S_{j-1} + A| - |S_{j-1}| \ge \binom{n}{j}$ suggests a Harper-type vertex isoperimetric inequality $|U + A| - |U| \ge \binom{n}{j}$ for \emph{arbitrary} sets $U$ of size $|S_{j-1}|$. The direction of implication matters. Validity of $A = \{0, a_1, \dots, a_{n-1}\} \subset [0, d] \subset \Z$ implies that $A \setminus \{0\}$ has $2^{n-1}$ distinct subset sums (Lemma~\ref{lem:duality}(3)), but the converse fails: $\{1, 2\}$ has distinct subset sums, yet $\{0, 1, 2\}$ is invalid because $0 + 1 + 2 = 1 + 1 + 1$. The integer interval $U = [0, |S_{j-1}| - 1]$ gives $|U + A| - |U| \le d$. Consequently, (i)~a proof of arbitrary-$U$ Harper that uses only distinct subset sums would give $d \ge \binom{n}{\lfloor n/2 \rfloor}$ for every set of $n - 1$ positive integers with distinct subset sums, close to twice the bound $\binom{n-1}{\lfloor (n-1)/2 \rfloor}$ of \citet{dubroff2021distinct} for the open Erd\H{o}s distinct subset sums problem; and (ii)~even restricted to valid integer sets, arbitrary-$U$ Harper would force $d \ge \binom{n}{\lfloor n/2 \rfloor}$ for every valid set in $[0, d]$. A viable proof of $\MLG_j$ must therefore use the specific structure of $U = S_{j-1}(A)$.
 
 \subsection{Pure Apolarity}
 
-In characteristic $0$, the character group $\Gamma = \widehat{G}$ of a finite abelian group $G$ embeds into $\mathbb{P}^{n-1}(\C)$ through $\chi \mapsto [\chi(a_0) : \dots : \chi(a_{n-1})]$, with $|\Gamma| = N$ for $G = \Zmod{N}$. Its homogeneous coordinate ring $R = \C[y_1, \dots, y_n]/I(\Gamma)$ encodes the multiset-sum layers: $I(\Gamma) \subseteq (y_1^2, \dots, y_n^2)$ (validity), $I(\Gamma)_2 = 0$ (Sidon property and doubling injectivity), $\dim R_j = |S_j|$ and $\dim ((y_a^2) R)_j = |K_j|$. One might hope that these algebro-geometric properties, together with the Cayley--Bacharach property, force $|\Gamma| \ge 2^n - 2$. They do not.
+In characteristic $0$, whenever the differences $A - A$ generate a finite abelian group $G$, the character group $\Gamma = \widehat{G}$ embeds into $\mathbb{P}^{n-1}(\C)$ through $\chi \mapsto [\chi(a_0) : \dots : \chi(a_{n-1})]$, with $|\Gamma| = N$ for $G = \Zmod{N}$. Its homogeneous coordinate ring $R = \C[y_1, \dots, y_n]/I(\Gamma)$ encodes the multiset-sum layers: $I(\Gamma) \subseteq (y_1^2, \dots, y_n^2)$ (validity), $I(\Gamma)_2 = 0$ (Sidon property and doubling injectivity), $\dim R_j = |S_j|$ and $\dim ((y_a^2) R)_j = |K_j|$. One might hope that these algebro-geometric properties, together with the Cayley--Bacharach property, force $|\Gamma| \ge 2^n - 2$. They do not.
 \begin{itemize}
   \item At $n = 4$, the $11$ points $\{\pm 1\}^3 \cup \{[1 : i : 1 : 1], [1 : 1 : i : 1], [1 : 1 : 1 : i]\} \subset \mathbb{P}^3(\C)$, with first homogeneous coordinate $1$ on the sign cube, satisfy $I(\Gamma) \subseteq (y_a^2)$ and $I(\Gamma)_2 = 0$, yet $11 < 14$.
   \item For every $n \ge 5$, the sign cube $\{[1 : \varepsilon_1 : \dots : \varepsilon_{n-1}] : \varepsilon_r \in \{\pm 1\}\}$, which has $2^{n-1}$ distinct points in characteristic $0$, together with $n - 2$ generic points on each of the $n - 1$ coordinate lines through $[1 : \dots : 1]$, gives $2^{n-1} + (n-1)(n-2) < 2^n - 2$ points that satisfy $I(\Gamma) \subseteq (y_a^2)$, $I(\Gamma)_2 = 0$ and the Cayley--Bacharach property.
@@ -680,7 +678,7 @@ python3 paper/make_figures.py
 \end{verbatim}
 }
 
-The offline audit checks every digest in \path{SHA256SUMS} and scans the Lean sources for forbidden tokens. It re-checks the 56 census sets, the 192 summary rows, the 10 premise witnesses and the affine classification, and it checks the fixtures $Z_{14}$, $Z_{62}$, $Z_{254}$, $\Bin_{63}$ and $N_{64,\mathrm{tight}}$. It also checks the anchored family $\mathcal{S}_n$ for $4 \le n \le 9$ with the weights $14 f_4$, the degree-$4$ count for $7 \le n \le 12$, the two boundary examples of Section~\ref{sec:struct}, and three negative controls that it must reject: $\{0, 1, 2\}$ modulo $5$, $\{0, 1, 3, 7\}$ modulo $11$, and the residues of $Z_{62}$ modulo $59$. The figure script needs Matplotlib with the Liberation Sans and DejaVu Sans fonts; it recomputes every value in Figures~\ref{fig:bounds} and~\ref{fig:census} and in Table~\ref{tab:extremizers}, brute-forces $N_{\min}(n)$ and $\Ndbl(n)$ for $n \le 5$, and compares them against Python constants matching the manuscript tables (it does not parse the LaTeX source), stopping on any disagreement.
+The offline audit checks every digest in \path{SHA256SUMS} and scans the Lean sources for forbidden tokens. It re-checks the 56 census sets, the 192 summary rows, the 10 premise witnesses and the affine classification, and it checks the fixtures $Z_{14}$, $Z_{62}$, $Z_{254}$, $\Bin_{63}$ and $N_{64,\mathrm{tight}}$. It also checks the anchored family $\mathcal{S}_n$ for $4 \le n \le 9$ with the weights $14 f_4$, the degree-$4$ count for $7 \le n \le 12$, the two boundary examples of Section~\ref{sec:struct}, and three negative controls that it must reject: $\{0, 1, 2\}$ modulo $5$, $\{0, 1, 3, 7\}$ modulo $11$, and the residues of $Z_{62}$ modulo $59$. The figure script needs Matplotlib with the Liberation Sans and DejaVu Sans fonts; it re-validates all 56 census sets and 10 premise witnesses, recomputes all Table~\ref{tab:extremizers} fixture values and brute-force $N_{\min}(n)$ and $\Ndbl(n)$ minima for $n \le 5$, reads the per-modulus prefix counts of Figure~\ref{fig:census} from the archived census with selected checks (zero-prefix counts and the quoted $N = 123, 247$ totals), and compares checked values against Python constants matching the manuscript tables (it does not parse the LaTeX source), stopping on any disagreement.
 
 \section{Related Work}
 \label{sec:related}
@@ -694,25 +692,16 @@ The offline audit checks every digest in \path{SHA256SUMS} and scans the Lean so
 \section{Conclusion and Discussion}
 \label{sec:conclusion}
 
-The reduction isolates one kind of statement. For $n \le 6$ every needed layer is unconditional, for $n \in \{7, 8\}$ the single layer $j = 4$ suffices, and the census shows that this layer is exactly tight on every premise witness. A proof for $n \ge 9$ must establish $|K_j| \ge |S_{j-1}|$ on the middle layers for small moduli. The extremizers $Z_{2^n - 2}$ show that such a proof must allow exact equality on sets whose doubled set is far from Sidon. The restriction of $\MLG_{\mathrm{half\_small}}$ to odd or balanced sets avoids these extremizers; for odd $N$, doubling is an automorphism, so $2A$ is itself a Sidon set there.
+The reduction isolates one kind of statement. For $n \le 6$ every needed layer is unconditional, for $n \in \{7, 8\}$ the single layer $j = 4$ suffices, and the census shows that this layer is exactly tight on every premise witness. To close $n \ge 9$ through the Lean reduction, it suffices to establish $|K_j| \ge |S_{j-1}|$ on the middle layers for small moduli. The extremizers $Z_{2^n - 2}$ show that such a proof must allow exact equality on sets whose doubled set is far from Sidon. The restriction of $\MLG_{\mathrm{half\_small}}$ to odd or balanced sets avoids these extremizers; for odd $N$, doubling is an automorphism, so $2A$ is itself a Sidon set there.
 
-The barriers indicate what a proof needs: torsion and Lagrange-type constraints that separate cyclic groups from the elementary abelian example, structure of $U = S_{j-1}(A)$ beyond its size, and binomial cancellation relations beyond monomial counts. The doubling-injective minima add a small pattern. For $n \le 8$ they equal $2^n - 1$ for odd $n$ and $2^n - 2$ for even $n$, and Remark~\ref{rem:odd-n} explains why the reflected family exists only for even $n$. Whether the pattern persists for larger $n$ is open.
+The barriers indicate what a proof needs: torsion and Lagrange-type constraints that separate cyclic groups from the elementary abelian example, structure of $U = S_{j-1}(A)$ beyond its size, and binomial cancellation relations beyond monomial counts. The doubling-injective minima add a small pattern. For $3 \le n \le 8$ they equal $2^n - 1$ for odd $n$ and $2^n - 2$ for even $n$, and Remark~\ref{rem:odd-n} explains why the reflected family exists only for even $n$. Whether the pattern persists for larger $n$ is open.
 
 Natural next steps are Lean proofs of Proposition~\ref{prop:dbl} and of the structural theorems of Section~\ref{sec:struct}, a dual certificate for the LP values of Table~\ref{tab:ce}, and an extension of the census to $n = 9$. That extension would need a Lean wrapper analogous to \lean{min_modulus_le_8_of_j4} and a search over the 256 moduli $256 \le N \le 511$.
 
-\section*{Version History}
-
-Table~\ref{tab:changes} lists the corrections made in this version. No Lean file, data file, C++ source or verifier changed.
-
-\begin{itemize}
-  \item \textbf{v1.2.0} (December 17, 2026), \doi{10.5281/zenodo.25334626}. Editorial revision of the manuscript: US Letter layout, author-year citations, two vector figures with their generating script \path{paper/make_figures.py}, Proposition~\ref{prop:dbl}, Remarks~\ref{rem:antipodal} and~\ref{rem:odd-n}, and corrections of the text against the Lean sources, the C++ program and the census data.
-  \item \textbf{v1.1.0}, \doi{10.5281/zenodo.24755018} (archive metadata dated November 30, 2026). Added \path{ExtremizersAndBarriers.lean} with 16 primary theorems. The manuscript text was not updated to match.
-  \item \textbf{v1.0.0} (November 30, 2026). First release, with 15 audited primary theorems and the census for $n \in \{7, 8\}$.
-\end{itemize}
-
-\begin{table}[!htbp]
+\begin{table}[!t]
 \centering
 \scriptsize
+\renewcommand{\arraystretch}{0.92}
 \begin{tabular}{@{}L{2.6cm}L{4.8cm}L{8.1cm}@{}}
 \toprule
 Topic & v1.1.0 text & Correction in v1.2.0 \\
@@ -732,12 +721,23 @@ Barrier~1 comparison & ``More than twice as strong'' as the bound of Dubroff, Fo
 Barrier~4 weights & Six ``signed permutation orbits of $\mathcal{F}_4$'', ``summing to 196'' & Six orbits, under coordinate permutation and global sign, of the vectors in $\mathcal{S}_4 - \mathcal{S}_4$; the total over all difference vectors is $196$. \\
 Build warnings & Zero warnings ``verified by \texttt{AxiomAudit.lean}'' & \texttt{AxiomAudit.lean} prints axioms only. Zero warnings is a statement of \texttt{AUDIT.md}; no build log is archived. \\
 Small-complement scope & $\MLG_4$ in every group of order at most $65$, without tier & Pen-and-paper; Lean covers cyclic $N \le 63$ through \texttt{mlg\_n6\_small}. \\
-Fixture checks & Table~4 ``verified in \texttt{verify\_all.py}'' & \texttt{verify\_all.py} checks only nonnegative gaps for $N_{64,\mathrm{tight}}$, omits $\Bin_{255}$, and tests the Sidon property of $2A$ only as yes or no. \texttt{make\_figures.py} now checks the exact gaps and the sizes $|2A + 2A|$. \\
+Fixture checks & Table~4 ``verified in \texttt{verify\_all.py}'' & \texttt{verify\_all.py} checks only nonnegative gaps for $N_{64,\mathrm{tight}}$, omits a dedicated fixture check for $\Bin_{255}$ (which is checked as a census set), and tests the Sidon property of $2A$ only as yes or no; \texttt{AUDIT.md} also names modulus $60$ for negative control~3, whereas \texttt{verify\_all.py} tests modulus $59$. \texttt{make\_figures.py} now checks the exact gaps and the sizes $|2A + 2A|$. \\
 \bottomrule
 \end{tabular}
 \caption{Corrections to the v1.1.0 manuscript. Each entry was checked against the Lean sources, the axiom audit output, the C++ program, the census data or the verifier. No proved or certified mathematical statement changed, except the two doubling-injective minima, which v1.1.0 used only as context for Barrier~4.}
 \label{tab:changes}
 \end{table}
+
+\section*{Version History}
+
+Table~\ref{tab:changes} lists the corrections made in this version. No Lean file, data file, C++ source or verifier changed.
+
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{v1.2.0} (December 17, 2026), \doi{10.5281/zenodo.25334626}. Editorial revision of the manuscript: US Letter layout, author-year citations, two vector figures with their generating script \path{paper/make_figures.py}, Proposition~\ref{prop:dbl}, Remarks~\ref{rem:antipodal} and~\ref{rem:odd-n}, and corrections of the text against the Lean sources, the C++ program and the census data.
+  \item \textbf{v1.1.0}, \doi{10.5281/zenodo.24755018} (archive metadata dated November 30, 2026). Added \path{ExtremizersAndBarriers.lean} with 16 primary theorems. The manuscript text was not updated to match.
+  \item \textbf{v1.0.0} (November 30, 2026). First release, with 15 audited primary theorems and the census for $n \in \{7, 8\}$.
+\end{itemize}
 
 \section*{Availability}
 
@@ -749,8 +749,8 @@ Three licenses apply. Software, the Lean~4 proof scripts, the C++17 search code 
 
 The problem definitions in \path{lean/MinModulusCerts/Defs.lean} are adapted verbatim from the \texttt{FormalConjectures} repository of Google DeepMind under the Apache License~2.0, with attribution in \path{NOTICE}. The problem statement follows \citet{fonollosa2026minmodulus}.
 
-{\small
-\setlength{\bibsep}{2pt}
+{\footnotesize
+\setlength{\bibsep}{1pt}
 \bibliographystyle{plainnat}
 \bibliography{references}
 }

@@ -7,11 +7,12 @@ Run from the repository root:
     python3 paper/make_figures.py --png    # also writes 300-DPI PNG previews
 
 Figure 1 compares the exact minimum moduli with the proved lower bounds and draws the layer
-profiles of Z_14, Z_62 and Z_254. Figure 2 draws the cyclic census in
-data/cyclic_n7_n8_results.txt. The check functions re-validate every census set with an exact
-bitmask test, recompute every census number, fixture value and minimum against Python constants
-matching paper/main.tex (the script does not parse the LaTeX source), brute-force the minima for
-n <= 5, and stop the run on any disagreement. Figures are drawn at their placed width (6.50 in),
+profiles of Z_14, Z_62 and Z_254. Figure 2 plots the per-modulus prefix counts read from the
+archived data/cyclic_n7_n8_results.txt. The check functions re-validate every census terminal set
+and premise witness with an exact bitmask test, check zero-prefix counts and selected prefix totals
+from the archived census, recompute all Table 5 fixture values and brute-force the minima for
+n <= 5 against Python constants matching paper/main.tex (the script does not parse the LaTeX
+source), and stop the run on any disagreement. Figures are drawn at their placed width (6.50 in),
 so font sizes print at true size.
 """
 from __future__ import annotations
