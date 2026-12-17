@@ -1,16 +1,18 @@
 {
-  "title": "min-modulus-lean-certs: Machine-Checked Lean 4 Reduction, Unconditional Resolution (n <= 6), Exhaustive Certification (n <= 8), and Barriers for Fonollosa's Conjecture 1",
+  "title": "Machine-Checked Reduction, Unconditional Resolution for n <= 6, Exhaustive Certification for n <= 8, and Structural Barriers for Fonollosa's Unique Multiset-Sum Conjecture",
   "upload_type": "software",
-  "version": "1.1.0",
-  "publication_date": "2026-11-30",
-  "description": "Standalone Lean 4 (v4.33.1, Mathlib) formalization (9,255 lines, 133 audited declarations, zero sorry, zero native_decide, standard axioms [propext, Classical.choice, Quot.sound] only), clean-room C++17 exhaustive cyclic verifier, zero-dependency Python auditor, and companion manuscript for Fonollosa's Unique Multiset-Sum Minimum-Modulus Conjecture (arXiv:2607.08366, Conjecture 1). Release v1.1.0 adds ExtremizersAndBarriers.lean kernel-certifying valid_Z254, valid_Bin63, valid_N64_tight, valid_canonical_n7_124, valid_canonical_n8_248, non-translate doubling & exact layer tightness for Z_14/Z_62/Z_254, and Barriers 1 & 4 directly in Lean 4. Multi-licensed: MIT (LICENSE), CC-BY-4.0 (LICENSE-DATA), Apache-2.0 for FormalConjectures defs (LICENSE-APACHE-2.0 and NOTICE). Repository: https://github.com/hamiltoneyeinc/min-modulus-lean-certs",
+  "version": "1.2.0",
+  "publication_date": "2026-12-17",
+  "description": "Let A be a set of n >= 2 residues modulo N. Call A valid if the all-ones multiset is the only n-element multiset drawn from A whose sum is sum_{a in A} a modulo N. Fonollosa conjectured that every valid set needs N >= 2^n - 2^{floor(log_2 n)}, a bound that his recursive construction attains. The conjecture is open for n >= 9. We prove it for n <= 6 in Lean 4 without enumerating 6-element sets, and we reduce it, also in Lean, to one family of inequalities |K_j| >= |S_{j-1}| between multiset-sum layers on moduli N <= 2^n - 1. For n <= 8 the reduction needs only the layer j = 4. An exhaustive cyclic search over all 192 moduli with n in {7, 8} finds no violation of that layer and gives N_min(7) = 124 and N_min(8) = 248. Lean also proves the top-layer inequality for every n >= 3 and the bound N >= 2^{n-1} + 2n - 2 for doubling-injective sets. The sets Z_{14}, Z_{62} and Z_{254} attain equality at every layer although 2A is neither a translate of A nor a Sidon set, so a general proof cannot rely on Sidon structure of 2A. We add a complement-defect identity and four barriers to natural proof strategies. The Lean package has 9,255 lines and 133 audited declarations, with no sorry and only the standard axioms.\n\nRelease v1.2.0 notes (Zenodo DOI 10.5281/zenodo.25334626; Concept DOI 10.5281/zenodo.24685637): Upgrades paper/main.pdf to Rule 18 house style (20 pages, PDF SHA-256 8f8ffd57475bf05b0c2ede360cadf641a9a9c66fdc519fb720e5331d8b25dd98), adds two pure vector figures (paper/make_figures.py, comparing census/fixture values and brute-force n <= 5 minima against Python constants matching paper/main.tex), adds Proposition 6.1 and Remarks 4.2 and 5.2 (correcting v1.1.0's doubling-injective minima 30 -> 31 at n = 5 and 126 -> 127 at n = 7), documents all 133 audited Lean 4 declarations (31 primary theorems), and records all corrections in Table 9 while preserving all v1.1.0 Lean files, C++ code, census data, and verify_all.py byte-for-byte. Multi-licensed: MIT (LICENSE), CC-BY-4.0 (LICENSE-DATA), Apache-2.0 for FormalConjectures defs (LICENSE-APACHE-2.0 and NOTICE).",
   "creators": [
     {
       "name": "Hamilton, Christopher",
-      "affiliation": "Independent Researcher"
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0007-5367-8615"
     }
   ],
   "license": "mit",
+  "notes": "Multi-licensed: code/Lean/C++/Python under MIT (LICENSE); manuscript/figures/data/AUDIT.md under CC-BY-4.0 (LICENSE-DATA); FormalConjectures definitions under Apache-2.0 (LICENSE-APACHE-2.0 and NOTICE). Version DOI: 10.5281/zenodo.25334626; Concept DOI: 10.5281/zenodo.24685637.",
   "keywords": [
     "Lean 4",
     "Mathlib",
@@ -18,11 +20,12 @@
     "additive combinatorics",
     "unique multiset sums",
     "Sidon sets",
+    "Fonollosa conjecture",
     "FormalConjectures"
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/hamiltoneyeinc/min-modulus-lean-certs/tree/v1.1.0",
+      "identifier": "https://github.com/hamiltoneyeinc/min-modulus-lean-certs/tree/v1.2.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
