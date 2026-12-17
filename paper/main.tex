@@ -112,13 +112,13 @@ The conjecture sits where additive combinatorics meets cyclic structure. In the 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_bounds_profiles.pdf}
-\caption{Exact minimum moduli against the proved bounds, and the layer profiles of the tight extremizers. (a) The gap $2^n - N$ on a logarithmic scale, so a lower bound on $N$ appears as an upper curve. Light-blue circles: $N \ge 2^{n-1}$ for every valid set (Lemma~\ref{lem:duality}(3)). Orange triangles: $N \ge 2^{n-1} + 2n - 2$ for doubling-injective sets (Theorem~\ref{thm:all-n-lb}), sharp at $n = 4$. Black squares: the exact $N_{\min}(n) = 2^n - 2^{\lfloor \log_2 n \rfloor}$. Vermillion diamonds: the exact doubling-injective minimum $\Ndbl(n)$ (Proposition~\ref{prop:dbl}). Values for $n \le 5$ are recomputed by brute force, $n = 6$ follows from Theorem~\ref{thm:lean-main}, the bound~\eqref{eq:upper} and Proposition~\ref{prop:dbl}, and $n \in \{7, 8\}$ from the census of Section~\ref{sec:n78}. (b) The layer sizes $|S_k(A)|/N$ of $Z_{14}$, $Z_{62}$ and $Z_{254}$ (markers) lie on the cumulative binomial target $\sum_{i=1}^{k} \binom{n}{i} / N$ (lines) for every $1 \le k \le n - 1$, and the layers fill the group at $k = n - 1$. This is the equality $|K_j| = |S_{j-1}|$ at every layer.}
+\caption{Exact minimum moduli against the proved bounds, and the layer profiles of the tight extremizers. (a) The gap $2^n - N$ on a logarithmic scale, so a lower bound on $N$ appears as an upper curve. Light-blue circles: $N \ge 2^{n-1}$ for every valid set (Lemma~\ref{lem:duality}(3)). Orange triangles: $N \ge 2^{n-1} + 2n - 2$ for doubling-injective sets with $n \ge 4$ (Theorem~\ref{thm:all-n-lb}), sharp at $n = 4$. Black squares: the exact $N_{\min}(n) = 2^n - 2^{\lfloor \log_2 n \rfloor}$. Vermillion diamonds: the exact doubling-injective minimum $\Ndbl(n)$ (Proposition~\ref{prop:dbl}). Values for $n \le 5$ are recomputed by brute force, $n = 6$ follows from Theorem~\ref{thm:lean-main}, the bound~\eqref{eq:upper} and Proposition~\ref{prop:dbl}, and $n \in \{7, 8\}$ from the census of Section~\ref{sec:n78}. (b) The layer sizes $|S_k(A)|/N$ of $Z_{14}$, $Z_{62}$ and $Z_{254}$ (markers) lie on the cumulative binomial target $\sum_{i=1}^{k} \binom{n}{i} / N$ (lines) for every $1 \le k \le n - 1$, and the layers fill the group at $k = n - 1$. This is the equality $|K_j| = |S_{j-1}|$ at every layer.}
 \label{fig:bounds}
 \end{figure}
 
 \paragraph{Contributions.} We reduce Conjecture~1, inside Lean~4, to one family of growth inequalities between multiset-sum layers, and we close that family unconditionally for $n \le 6$ and computationally for $n \in \{7, 8\}$. We also show, with exact extremizers and four barriers, which natural proof strategies for the open range $n \ge 9$ cannot work. Table~\ref{tab:tiers} lists every result with its verification tier, and Figure~\ref{fig:bounds} compares the exact minima with the proved bounds for all $n$.
 
-In more detail, the Lean package proves Conjecture~1 for all $n \le 6$ (\lean{min_modulus_uncond_le_6}) without enumerating $6$-element sets. It proves the top-layer inequality $|K_{n-1}| \ge |S_{n-2}|$ for every $n \ge 3$ (\lean{mlg_last}) by an elementary Sidon--Vosper argument, and the bound $N \ge 2^{n-1} + 2n - 2$ for doubling-injective valid sets with $n \ge 4$ (\lean{lower_bound_two_pow_add_linear}), which is sharp at $n = 4$. It reduces the whole conjecture to the middle-layer inequality $|K_j| \ge |S_{j-1}|$ for $n \ge 7$, $4 \le j \le n-2$ and $N \le 2^n - 1$ (\lean{root_of_MLG_small_middle}), sharpens the odd and balanced even cases to the lower half $4 \le j \le \lceil n/2 \rceil$, and reduces all $n \le 8$ to the single layer $j = 4$ (\lean{min_modulus_le_8_of_j4}). A clean-room C++17 search over all 192 cyclic moduli with $n \in \{7, 8\}$ confirms that layer, gives $N_{\min}(7) = 124$ and $N_{\min}(8) = 248$, and classifies every valid set below $2^n$ up to affine maps. The even-modulus sets $Z_{14}$, $Z_{62}$ and $Z_{254}$ attain equality at every layer although $2A$ is neither a translate of $A$ nor a Sidon set; Lean checks their validity and their tightness. Finally, we prove a complement-defect identity and a small-complement theorem, and we record four barriers: group-free sets with Harper-type isoperimetry, pure apolarity with the Cayley--Bacharach property over $\C$, degree-$4$ monomial counting, and Cohn--Elkies bounds on the relation lattice.
+In more detail, the Lean package proves Conjecture~1 for all $n \le 6$ (\lean{min_modulus_uncond_le_6}) without enumerating $6$-element sets. It proves the top-layer inequality $|K_{n-1}| \ge |S_{n-2}|$ for doubling-injective valid sets with $n \ge 3$ (\lean{mlg_last}) by an elementary Sidon--Vosper argument, and the bound $N \ge 2^{n-1} + 2n - 2$ for doubling-injective valid sets with $n \ge 4$ (\lean{lower_bound_two_pow_add_linear}), which is sharp at $n = 4$. It reduces the whole conjecture to the middle-layer inequality $|K_j| \ge |S_{j-1}|$ for $n \ge 7$, $4 \le j \le n-2$ and $N \le 2^n - 1$ (\lean{root_of_MLG_small_middle}), sharpens the odd and balanced even cases to the lower half $4 \le j \le \lceil n/2 \rceil$, and reduces all $n \le 8$ to the single layer $j = 4$ (\lean{min_modulus_le_8_of_j4}). A clean-room C++17 search over all 192 cyclic moduli with $n \in \{7, 8\}$ confirms that layer, gives $N_{\min}(7) = 124$ and $N_{\min}(8) = 248$, and classifies every valid set below $2^n$ up to affine maps. The even-modulus sets $Z_{14}$, $Z_{62}$ and $Z_{254}$ attain equality at every layer although $2A$ is neither a translate of $A$ nor a Sidon set; Lean checks their validity and their tightness. Finally, we prove a complement-defect identity and a small-complement theorem, and we record four barriers: group-free sets with Harper-type isoperimetry, pure apolarity with the Cayley--Bacharach property over $\C$, degree-$4$ monomial counting, and Cohn--Elkies bounds on the relation lattice.
 
 \paragraph{Scope.} Conjecture~1 remains open for every $n \ge 9$. The results for $n \in \{7, 8\}$ combine a Lean reduction with a C++ search that is not formally verified. The structural theorems of Sections~\ref{sec:struct} and~\ref{sec:barriers} are pen-and-paper proofs checked on finite fixtures. Version~1.2.0 also corrects two doubling-injective minima reported in version~1.1.0 (Proposition~\ref{prop:dbl}); the Version History lists every change.
 
@@ -400,7 +400,7 @@ $8$ & $128 \le N \le 255$ (128) & $248$ & $248$ & $36$: $12, 6, 14, 4$ at $N = 2
 \label{tab:n78}
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_cyclic_census.pdf}
 \caption{The exhaustive census per modulus, read from \texttt{data/cyclic\_n7\_n8\_results.txt}. Blue circles: canonical valid $(n-1)$-element prefixes, on a logarithmic scale; moduli without such a prefix (6 for $n = 7$, 21 for $n = 8$) are not drawn. Vermillion diamonds: canonical valid $n$-sets. The dashed line marks the conjectured minimum $\minmod(n)$, namely $124$ and $248$. Valid $(n-1)$-sets are plentiful below that line, for example 103,800 canonical $6$-element prefixes at $N = 123$ and 540,726 canonical $7$-element prefixes at $N = 247$, yet none of them extends to a valid $n$-set.}
@@ -419,6 +419,7 @@ Across all 192 cyclic moduli $64 \le N \le 127$ ($n = 7$) and $128 \le N \le 255
 
 The census supports item~(1) in two ways. It contains no valid set below $\minmod(n)$, and it verifies $\MLG_{j=4,\,n \le 8}$, which implies Conjecture~1 for $n \le 8$ through \lean{min_modulus_le_8_of_j4}. Both ways rely on the completeness of the search. The matching upper bounds $N_{\min}(7) \le 124$ and $N_{\min}(8) \le 248$ are Lean theorems.
 
+\newpage
 \begin{remark}[Antipodal pairs and parity balance]
 \label{rem:antipodal}
 Every valid set of the census with even $N$ has $\min(e, o) \le 1$, which gives the balance statement of Theorem~\ref{thm:n78}(2). Every valid $7$-set modulo $124$ or $126$, and every valid $8$-set modulo $248$ or $252$, contains an antipodal pair $\{a, a + N/2\}$ and is therefore not doubling-injective. Translations and odd unit multiples preserve both properties, so the statements hold for all valid sets and not only for the canonical ones. Doubling-injective valid sets first appear at $N = 127$ for $n = 7$, where $N$ is odd, and at $N = 254$ for $n = 8$, for example $Z_{254}$.
@@ -487,6 +488,7 @@ At $j = 3$, let $D := 2A$ with $|D| = n$, let $N_r$ count the elements of $K_3 =
   \sigma_3 = q + \sum_{r \ge 3} \binom{r-1}{2} N_r, \qquad |P| = n + 2\sigma_3 + \sum_{r \ge 3} (r - 2) N_r \le n + 3\sigma_3.
 \end{equation}
 
+\newpage
 \begin{theorem}[Small-complement theorem at $j = n - 2$]
 \label{thm:small-comp}
 Let $A \subseteq G$ be valid and doubling-injective of size $n \ge 6$, with $\sigma := \sigma_3$ and $h := e_{n-3}$. Then $\sigma_{n-2} = |K_{n-2}| - |S_{n-3}| \ge 0$ holds whenever
@@ -701,7 +703,7 @@ Natural next steps are Lean proofs of Proposition~\ref{prop:dbl} and of the stru
 \begin{table}[!t]
 \centering
 \scriptsize
-\renewcommand{\arraystretch}{0.92}
+\renewcommand{\arraystretch}{0.88}
 \begin{tabular}{@{}L{2.6cm}L{4.8cm}L{8.1cm}@{}}
 \toprule
 Topic & v1.1.0 text & Correction in v1.2.0 \\
@@ -750,7 +752,7 @@ Three licenses apply. Software, the Lean~4 proof scripts, the C++17 search code 
 The problem definitions in \path{lean/MinModulusCerts/Defs.lean} are adapted verbatim from the \texttt{FormalConjectures} repository of Google DeepMind under the Apache License~2.0, with attribution in \path{NOTICE}. The problem statement follows \citet{fonollosa2026minmodulus}.
 
 {\footnotesize
-\setlength{\bibsep}{1pt}
+\setlength{\bibsep}{0pt}
 \bibliographystyle{plainnat}
 \bibliography{references}
 }

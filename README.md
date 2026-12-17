@@ -4,7 +4,7 @@
 **Contact:** `christopherhamiltonresearch@gmail.com`  
 **Target Problem:** Fonollosa's Unique Multiset-Sum Minimum-Modulus Conjecture (`arXiv:2607.08366`, Conjecture 1; Google DeepMind `FormalConjectures` `Arxiv.«2607.08366».min_modulus`)  
 **Zenodo DOI (`v1.2.0`):** [`10.5281/zenodo.25334626`](https://doi.org/10.5281/zenodo.25334626) (Concept DOI: [`10.5281/zenodo.24685637`](https://doi.org/10.5281/zenodo.24685637); previous `v1.1.0`: [`10.5281/zenodo.24755018`](https://doi.org/10.5281/zenodo.24755018))  
-**Preprint PDF (20 pages, v1.2.0):** [`paper/main.pdf`](paper/main.pdf) (SHA-256 `882e9153f0c8c21275af11fec3e657515cc93fbfc5cfa48daeb0069b7b16959e`; [LaTeX source](paper/main.tex), [bibliography](paper/references.bib), [figure script](paper/make_figures.py))  
+**Preprint PDF (20 pages, v1.2.0):** [`paper/main.pdf`](paper/main.pdf) (SHA-256 `37ef1b3dc95d1d9389f1282158d7c609038aad6a44d211baea0a48b4e6d449e7`; [LaTeX source](paper/main.tex), [bibliography](paper/references.bib), [figure script](paper/make_figures.py))  
 **Audit Ledger:** [`AUDIT.md`](AUDIT.md)
 
 ## Abstract
