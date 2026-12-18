@@ -11,14 +11,14 @@
 
 Let A be a set of n >= 2 residues modulo N. Call A valid if the all-ones multiset is the only n-element multiset drawn from A whose sum is sum_{a in A} a modulo N. Fonollosa conjectured that every valid set needs N >= 2^n - 2^{floor(log_2 n)}, a bound that his recursive construction attains. The conjecture is open for n >= 9. We prove it for n <= 6 in Lean 4 without enumerating 6-element sets, and we reduce it, also in Lean, to one family of inequalities |K_j| >= |S_{j-1}| between multiset-sum layers on moduli N <= 2^n - 1. For n <= 8 the reduction needs only the layer j = 4. An exhaustive cyclic search over all 192 moduli with n in {7, 8} finds no violation of that layer and gives N_min(7) = 124 and N_min(8) = 248. Lean also proves the top-layer inequality for doubling-injective valid sets with n >= 3 and the bound N >= 2^{n-1} + 2n - 2 for doubling-injective valid sets with n >= 4. The sets Z_{14}, Z_{62} and Z_{254} attain equality at every layer although 2A is neither a translate of A nor a Sidon set, so a general proof cannot rely on Sidon structure of 2A. We add a complement-defect identity and four barriers to natural proof strategies. The Lean package has 9,255 lines and 133 audited declarations, with no sorry and only the standard axioms.
 
-## Scope & Exact Verification Tiers (Honesty Boundary)
+## Scope of verification
 
 Fonollosa's Conjecture 1 for general $n \ge 9$ remains **open**. Every contribution is separated by exact verification tier:
 
 | Result | Scope | Proof / Verification Tier | Exact Lean / Verifier Artifact |
 |---|---|---|---|
-| **Unconditional Conjecture 1 (`n <= 6`)** | All `2 <= n <= 6`, `0 < N < minModulus n` | **Pure Lean 4 (`v4.33.1`) kernel proof** (zero finite enumeration at `n = 6`) | `Lane1.RootOfMLG.min_modulus_uncond_le_6` |
-| **Unconditional Top-Layer Growth (`j = n - 1`)** | All `n >= 3`, doubling-injective valid `A` (`0 in A`): `|K_{n-1}| >= |S_{n-2}|` | **Pure Lean 4 kernel proof** (Sidon–Vosper + missing-residue case) | `Lane1.RootOfMLG.mlg_last` |
+| **Unconditional Conjecture 1 (`n <= 6`)** | All `2 <= n <= 6`, `0 < N < minModulus n` | **Pure Lean 4 (`v4.33.1`) kernel proof** (zero finite enumeration at `n = 6`) | `min_modulus_uncond_le_6` in [`lean/MinModulusCerts/RootOfMLG.lean`](lean/MinModulusCerts/RootOfMLG.lean) |
+| **Unconditional Top-Layer Growth (`j = n - 1`)** | All `n >= 3`, doubling-injective valid `A` (`0 in A`): `|K_{n-1}| >= |S_{n-2}|` | **Pure Lean 4 kernel proof** (Sidon–Vosper + missing-residue case) | `mlg_last` in [`lean/MinModulusCerts/RootOfMLG.lean`](lean/MinModulusCerts/RootOfMLG.lean) |
 | **Unconditional All-`n` Lower Bound (`n >= 4`)** | All `n >= 4`, doubling-injective valid `A` (`0 in A`): `N >= 2^(n-1) + 2n - 2` (sharp at `n = 4`: `14`) | **Pure Lean 4 kernel proof** | `MinModulusCerts.Extra.lower_bound_two_pow_add_linear` |
 | **Complete Reduction of Conjecture 1** | Reduces Conjecture 1 to small-modulus middle layers (`n >= 7`, `4 <= j <= n - 2`, `N <= 2^n - 1`); odd & balanced-even cases to `4 <= j <= ceil(n/2)`; all `n <= 8` to `j = 4` alone | **Pure Lean 4 kernel proof** | `root_of_MLG_small_middle`, `odd_of_MLG_half_small`, `bal_no_anti_of_MLG_half_small`, `min_modulus_le_8_of_j4` |
 | **Odd-Doubling Lift & Subset-Sum Cardinality** | Odd `M`: valid `X` (`0 in X`) lifts to valid `(|X| + 1)`-set mod `2M`; `|Sigma(A \ {0})| = 2^(n-1)` | **Pure Lean 4 kernel proof** | `isValidMod_oddDouble`, `card_SigmaB`, `valid_Z14`, `valid_Z62` |
@@ -54,7 +54,7 @@ python3 paper/make_figures.py
 
 ## Release History
 
-- **v1.2.0** (2026-12-17, `10.5281/zenodo.25334626`): Upgrades `paper/main.pdf` to Rule 18 house style (20 pages, two pure vector figures via `paper/make_figures.py` validating all 56 census sets, 10 premise witnesses, Table 5 fixtures, brute-force `n <= 5` minima, and selected archived census prefix checks against Python constants matching `paper/main.tex`), adds Proposition 6.1 and Remarks 4.2 and 5.2 (correcting v1.1.0's doubling-injective minima `30 -> 31` at `n = 5` and `126 -> 127` at `n = 7`), documents all 133 audited Lean 4 declarations (31 primary theorems), and records every correction in Table 9 while preserving all v1.1.0 Lean sources, C++ code, census data, and `verify_all.py` byte-for-byte.
+- **v1.2.0** (2026-12-17, `10.5281/zenodo.25334626`): Revises the presentation of `paper/main.pdf` (20 pages, two pure vector figures via `paper/make_figures.py` validating all 56 census sets, 10 premise witnesses, Table 5 fixtures, brute-force `n <= 5` minima, and selected archived census prefix checks against Python constants matching `paper/main.tex`), adds Proposition 6.1 and Remarks 4.2 and 5.2 (correcting v1.1.0's doubling-injective minima `30 -> 31` at `n = 5` and `126 -> 127` at `n = 7`), documents all 133 audited Lean 4 declarations (31 primary theorems), and records every correction in Table 9 while preserving all v1.1.0 Lean sources, C++ code, census data, and `verify_all.py` byte-for-byte.
 - **v1.1.0** (2026-11-30, `10.5281/zenodo.24755018`): Added `lean/MinModulusCerts/ExtremizersAndBarriers.lean` (16 primary theorems).
 - **v1.0.0** (2026-11-30): First release with 15 audited primary theorems and the `n in {7, 8}` cyclic census.
 
